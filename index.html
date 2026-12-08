@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puerto Rico Medicine Exports</title>
+<meta name="claude:search" content="A bilingual (English and Spanish) scrolling data story, 'The pharma engine', about Puerto Rico's exports of packaged medicines, vaccines, medical devices, antibiotics and sulfonamides from 1995 to 2025. A pinned line chart switches between export value, specialization (RCA), complexity and share shipped to the U.S. mainland while the reader scrolls through Puerto Rican policy and world events, with explainer steps, a glossary, era navigation and a free explorer. Like a newspaper scrollytelling graphic.">
+<meta name="description" content="How Puerto Rico's pharmaceutical exports grew, collapsed and changed shape from 1995 to 2025, set against Puerto Rican policy and world events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,800;1,600&display=swap">
+<style>
+/* VOICE work: a newspaper graphics-desk scroll story, calm and exact
+   IDEA the long-form scrollytelling page of a major paper, chart pinned while the story moves
+   PICTURE one large line chart of five products over 1995-2025 that rescales, refocuses and marks Puerto Rican and world events per step
+   COLOUR white ground, near-black ink, Puerto Rico flag blue and red for the two biggest series, teal, ochre and plum for the others
+   TYPE Libre Franklin 800 for heads, Libre Franklin 400 for text
+   LAYOUT laptop: steps left 38%, sticky chart right; phone: sticky chart on top 58% of screen, step cards scroll below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#121417,#eceef1);--mut:light-dark(#5d636b,#9aa1aa);--rule:light-dark(#e3e5e8,#272c33);--card:light-dark(#ffffff,#171b21);--soft:light-dark(#f4f6f9,#1c2128);--band:light-dark(#eef2fb,#1a2233);--blue:light-dark(#1d47c8,#6d90ff);--red:light-dark(#d4302a,#ff6b63);--teal:light-dark(#0b8a80,#3cc7b9);--ochre:light-dark(#b26f00,#e6a63a);--plum:light-dark(#7b3fa6,#c79bf0);--tot:light-dark(#eceef2,#20252d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--blue)}
+:root:lang(es) .en{display:none}
+:root:lang(en) .es{display:none}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap;margin-right:6px}
+.t-ev{color:var(--teal)}
+.t-ck{color:var(--ochre)}
+.t-re{color:var(--red)}
+.t-nc{color:var(--mut)}
+.t-bd{color:var(--blue)}
+.kind{font-size:13px;font-weight:600;color:var(--mut)}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;border-bottom:1.5px dotted var(--blue);cursor:help}
+.term:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.gloss{position:fixed;z-index:20;max-width:320px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.18);display:none}
+.gloss b{display:block;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{padding:clamp(24px,4vw,52px) max(5vw,16px) 18px;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:start}
+.top h1{font-size:clamp(30px,4.4vw,48px);max-width:24ch}
+.top p{max-width:70ch;color:var(--mut);margin:14px 0 0}
+.lang{display:flex;border:1px solid var(--rule);border-radius:99px;overflow:hidden}
+.lang button{font:600 14px "Libre Franklin",sans-serif;min-height:40px;min-width:48px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 4px;font-size:14px;color:var(--mut)}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:0 clamp(20px,3vw,48px);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.steps{grid-column:1;grid-row:1;padding-bottom:40vh}
+.stage{grid-column:2;grid-row:1;align-self:start;position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding:14px 0}
+.step{min-height:78vh;display:flex;align-items:center;scroll-margin-top:10vh}
+.step .c{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;opacity:.45;transition:opacity .3s;width:100%}
+.step.on .c{opacity:1;border-color:color-mix(in srgb,var(--ink) 35%,var(--rule))}
+.step h2{font-size:22px;margin-bottom:8px}
+.step p,.step ul{margin:8px 0 0}
+.step ul{padding-left:18px}
+.yr{font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.ctx{margin-top:10px!important;padding-top:8px;border-top:1px solid var(--rule);font-size:15px}
+
+/* explainer figures inside cards */
+.mini{margin-top:12px;display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px}
+.mbar{height:12px;background:var(--soft);border-radius:3px;overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:3px}
+.mrow span:last-child{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq{font-size:15px;font-weight:600;margin-top:4px}
+.nb{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.nb th{text-align:left;font-weight:600;color:var(--mut);border-bottom:1px solid var(--rule);padding:4px 6px 4px 0}
+.nb td{border-bottom:1px solid var(--rule);padding:5px 6px 5px 0;vertical-align:top}
+.nb td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* stage controls */
+.eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.eras button{font:600 13px/1.2 "Libre Franklin",sans-serif;min-height:40px;padding:4px 6px;border:0;border-top:4px solid var(--rule);background:none;color:var(--mut);text-align:left;cursor:pointer}
+.eras button.on{border-top-color:var(--ink);color:var(--ink)}
+.eras button:focus-visible,.ctl button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.ctl button{font:600 14px "Libre Franklin",sans-serif;min-height:36px;padding:4px 12px;border-radius:99px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ser button{display:inline-flex;align-items:center;gap:6px}
+.ser i{width:12px;height:3px;border-radius:2px;display:inline-block}
+.ser button[aria-pressed=false]{opacity:.55}
+.ser button[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:currentColor}
+.ylab{font-size:13px;color:var(--mut);margin:2px 0 0}
+.fig{position:relative;flex:1;min-height:250px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+svg text{font:13px "Libre Franklin",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .ev text{fill:var(--ink);font-weight:600}
+svg .ev.w text{font-style:italic;fill:var(--mut)}
+svg .lab{font-weight:800;font-size:13px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;z-index:3;min-width:180px;max-width:260px}
+.tip b{font-size:14px}
+.tip div{display:flex;justify-content:space-between;gap:14px;white-space:nowrap}
+.tip .e{display:block;white-space:normal;color:var(--mut)}
+
+@media(max-width:899px){
+ .story{grid-template-columns:minmax(0,1fr)}
+ .stage{grid-column:1;grid-row:1;height:62svh;z-index:2;background:var(--bg);padding:8px 0 4px;border-bottom:1px solid var(--rule)}
+ .steps{grid-row:2}
+ .step{min-height:64vh;align-items:flex-end;padding-bottom:6vh}
+ .step h2{font-size:19px}
+ .ctl button{min-height:34px;padding:3px 10px;font-size:13px}
+ .eras button{font-size:12px;min-height:34px}
+}
+@media(max-width:600px){
+ .top{grid-template-columns:minmax(0,1fr)}
+ .lang{justify-self:start}
+ .mrow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto}
+}
+
+/* footer */
+.foot{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 40px;font-size:14px;color:var(--mut)}
+.foot h3{font-size:18px;color:var(--ink);margin-bottom:8px}
+.foot ul{margin:0;padding-left:18px}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <h1><span class="en">The pharma engine: Puerto Rico kept exporting through the end of its tax break, but the products inside kept changing</span><span class="es">El motor farmacéutico: Puerto Rico siguió exportando tras el fin de su incentivo contributivo, pero los productos por dentro no dejaron de cambiar</span></h1>
+    <p class="en">Thirty years of exports for five products: packaged medicines and hormones, vaccines, medical devices, antibiotics and one chemical ingredient (sulfonamides), set against Puerto Rican and U.S. policy and world events. Scroll to move through the story. A change around an event does not show that the event caused it.</p>
+    <p class="es">Treinta años de exportaciones de cinco productos: medicamentos envasados y hormonas, vacunas, equipos médicos, antibióticos y un ingrediente químico (sulfonamidas), frente a la política de Puerto Rico y Estados Unidos y a eventos mundiales. Desplázate para avanzar en la historia. Que algo cambie cerca de un evento no demuestra que el evento lo causara.</p>
+  </div>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button id="l-en" data-l="en" aria-pressed="true">EN</button><button id="l-es" data-l="es" aria-pressed="false">ES</button></div>
+  <div class="legend">
+    <span class="en"><span class="tag t-ev">Evidence</span> the data shows it <span class="tag t-ck">Check</span> shown, but the cause may be technical <span class="tag t-re">Reach</span> plausible, not provable here <span class="tag t-nc">Not checked</span> our data cannot test it <span class="tag t-bd">Before data</span> from outside sources</span>
+    <span class="es"><span class="tag t-ev">Evidencia</span> los datos lo muestran <span class="tag t-ck">Verificar</span> se ve, pero la causa puede ser técnica <span class="tag t-re">Hipótesis</span> plausible, no demostrable aquí <span class="tag t-nc">Sin verificar</span> nuestros datos no lo pueden probar <span class="tag t-bd">Antes de los datos</span> de otras fuentes</span>
+  </div>
+</header>
+
+<main class="story">
+  <div class="stage" aria-label="Chart">
+    <nav class="eras" id="eras" aria-label="Eras">
+      <button data-go="s-intro" data-era="0"><span class="en">Start, to 1995</span><span class="es">Inicio, hasta 1995</span></button>
+      <button data-go="s-ab1" data-era="1"><span class="en">1996–2010 Phase-out</span><span class="es">1996–2010 Eliminación</span></button>
+      <button data-go="s-act154" data-era="2"><span class="en">2011–2025 Shocks</span><span class="es">2011–2025 Sacudidas</span></button>
+      <button data-go="s-next" data-era="3"><span class="en">What next</span><span class="es">Qué sigue</span></button>
+    </nav>
+    <div class="ctl met" role="group" aria-label="Measure">
+      <button data-m="v" aria-pressed="true"><span class="en">Export value</span><span class="es">Valor exportado</span></button>
+      <button data-m="r" aria-pressed="false"><span class="en">Specialization</span><span class="es">Especialización</span></button>
+      <button data-m="p" aria-pressed="false"><span class="en">Complexity</span><span class="es">Complejidad</span></button>
+      <button data-m="u" aria-pressed="false"><span class="en">Share to U.S.</span><span class="es">Parte a EE. UU.</span></button>
+    </div>
+    <div class="ctl ser" role="group" aria-label="Products" id="ser"></div>
+    <p class="ylab"><span id="ylab"></span> <span class="en">Dashed: Puerto Rican and U.S. policy. Dotted, italic: world events.</span><span class="es">Discontinua: política de Puerto Rico y EE. UU. Punteada, cursiva: eventos mundiales.</span></p>
+    <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Line chart of Puerto Rico exports of five pharma and medical products, 1995 to 2025"></svg><div class="tip" id="tip"></div></div>
+  </div>
+
+  <div class="steps" id="steps">
+
+    <section class="step" id="s-intro" data-era="0" data-m="v" data-f="all"><div class="c">
+      <div class="yr">2024</div>
+      <div class="en"><h2>Five products carry the island's exports</h2>
+      <p>Packaged medicines and hormones, vaccines, medical devices, antibiotics and sulfonamides made up <b>$49.5B of $58.0B</b> in goods exports in 2024, about 85%. In 1995 the top three products made up 45% of exports; in 2024, 77%.</p>
+      <p>Our data counts <button class="term" data-t="mainland">shipments to the U.S. mainland</button> as exports. Products are grouped by <button class="term" data-t="hs">HS code</button>.</p>
+      <p><span class="tag t-ev">Evidence</span></p></div>
+      <div class="es"><h2>Cinco productos sostienen las exportaciones de la isla</h2>
+      <p>Medicamentos envasados y hormonas, vacunas, equipos médicos, antibióticos y sulfonamidas sumaron <b>$49,500 millones de $58,000 millones</b> en exportaciones de bienes en 2024, cerca del 85%. En 1995 los tres productos principales eran el 45% de las exportaciones; en 2024, el 77%.</p>
+      <p>Nuestros datos cuentan los <button class="term" data-t="mainland">envíos a Estados Unidos continental</button> como exportaciones. Los productos se agrupan por <button class="term" data-t="hs">código HS</button>.</p>
+      <p><span class="tag t-ev">Evidencia</span></p></div>
+    </div></section>
+
+    <section class="step" data-era="0" data-m="r" data-f="vaccines" data-a="2024:vaccines" data-a-en="RCA 30 in 2024" data-a-es="VCR 30 en 2024"><div class="c">
+      <div class="en"><div class="yr">How to read it</div><h2>Specialization: how much more than the world</h2>
+      <p><button class="term" data-t="rca">Revealed comparative advantage (RCA)</button> divides a product's share of Puerto Rico's exports by its share of world trade.</p></div>
+      <div class="es"><div class="yr">Cómo leerlo</div><h2>Especialización: cuánto más que el mundo</h2>
+      <p>La <button class="term" data-t="rca">ventaja comparativa revelada (VCR)</button> divide la participación de un producto en las exportaciones de Puerto Rico entre su participación en el comercio mundial.</p></div>
+      <div class="mini" aria-hidden="true">
+        <div class="mrow"><span><span class="en">Vaccines in Puerto Rico's exports</span><span class="es">Vacunas en las exportaciones de PR</span></span><span class="mbar"><i style="width:46.8%;background:var(--red)"></i></span><span>46.8%</span></div>
+        <div class="mrow"><span><span class="en">Vaccines in world trade</span><span class="es">Vacunas en el comercio mundial</span></span><span class="mbar"><i style="width:1.55%;min-width:3px;background:var(--mut)"></i></span><span>1.55%</span></div>
+        <div class="eq">46.8 ÷ 1.55 ≈ 30</div>
+      </div>
+      <p class="en">Above 1, Puerto Rico is specialized; above 4 we call it strong. The chart uses a log scale so that 0.3, 3 and 30 sit at even steps.</p>
+      <p class="es">Más de 1 indica especialización; más de 4, especialización fuerte. La gráfica usa escala logarítmica para que 0.3, 3 y 30 queden a distancias iguales.</p>
+    </div></section>
+
+    <section class="step" data-era="0" data-m="p" data-f="all" data-b="2024-2024"><div class="c">
+      <div class="en"><div class="yr">How to read it</div><h2>Complexity: how much know-how a product takes</h2>
+      <p>The <button class="term" data-t="pci">Product Complexity Index (PCI)</button> ranks every traded product. We show it as a percentile: the share of all products that are less complex. Percentiles in 2024:</p></div>
+      <div class="es"><div class="yr">Cómo leerlo</div><h2>Complejidad: cuánto conocimiento requiere un producto</h2>
+      <p>El <button class="term" data-t="pci">Índice de Complejidad del Producto (PCI)</button> ordena todos los productos comerciados. Lo mostramos como percentil: la parte de todos los productos que son menos complejos. Percentiles en 2024:</p></div>
+      <div class="mini" aria-hidden="true">
+        <div class="mrow"><span><span class="en">Sulfonamides</span><span class="es">Sulfonamidas</span></span><span class="mbar"><i style="width:99%;background:var(--ochre)"></i></span><span>99</span></div>
+        <div class="mrow"><span><span class="en">Antibiotics</span><span class="es">Antibióticos</span></span><span class="mbar"><i style="width:96%;background:var(--plum)"></i></span><span>96</span></div>
+        <div class="mrow"><span><span class="en">Vaccines</span><span class="es">Vacunas</span></span><span class="mbar"><i style="width:95%;background:var(--red)"></i></span><span>95</span></div>
+        <div class="mrow"><span><span class="en">Medicines</span><span class="es">Medicamentos</span></span><span class="mbar"><i style="width:79%;background:var(--blue)"></i></span><span>79</span></div>
+        <div class="mrow"><span><span class="en">Devices</span><span class="es">Equipos médicos</span></span><span class="mbar"><i style="width:76%;background:var(--teal)"></i></span><span>76</span></div>
+        <div class="mrow"><span><span class="en">Prepared fish, for contrast</span><span class="es">Pescado preparado, para comparar</span></span><span class="mbar"><i style="width:13%;background:var(--mut)"></i></span><span>13</span></div>
+      </div>
+      <p class="en">PCI describes the product in world trade, not Puerto Rico's ability to make it.</p>
+      <p class="es">El PCI describe el producto en el comercio mundial, no la capacidad de Puerto Rico para fabricarlo.</p>
+    </div></section>
+
+    <section class="step" data-era="0" data-m="v" data-f="pharma,meddev" data-a="1995:pharma" data-a-en="$6.1B in 1995" data-a-es="$6,100 M en 1995"><div class="c">
+      <div class="yr">1947–1995</div>
+      <div class="en"><h2>How the engine was built</h2>
+      <p>Operation Bootstrap (1947) used tax exemptions to turn a farming island into a factory economy. Medical device making began with Baxter in the 1950s. <button class="term" data-t="s936">Section 936</button> (1976) made profits earned in Puerto Rico nearly free of federal tax, and chemical and pharmaceutical firms claimed 57% of its credits.</p>
+      <p>When our data starts in 1995, Puerto Rico is the world's <b>largest exporter of packaged medicines</b>, with 12.8% of world exports.</p>
+      <p><span class="tag t-bd">Before data</span><span class="tag t-ev">Evidence</span> for 1995</p></div>
+      <div class="es"><h2>Cómo se construyó el motor</h2>
+      <p>Operación Manos a la Obra (1947) usó exenciones contributivas para convertir una isla agrícola en una economía de fábricas. La manufactura de equipos médicos comenzó con Baxter en los años 50. La <button class="term" data-t="s936">Sección 936</button> (1976) dejó casi libres de impuesto federal las ganancias generadas en Puerto Rico, y las empresas químicas y farmacéuticas recibieron el 57% de sus créditos.</p>
+      <p>Cuando empiezan nuestros datos en 1995, Puerto Rico es el <b>mayor exportador mundial de medicamentos envasados</b>, con el 12.8% de las exportaciones del mundo.</p>
+      <p><span class="tag t-bd">Antes de los datos</span><span class="tag t-ev">Evidencia</span> para 1995</p></div>
+    </div></section>
+
+    <section class="step" id="s-ab1" data-era="1" data-m="v" data-f="antibio" data-b="1996-2001" data-e="1996,2001" data-ymax="7" data-a="2001:antibio" data-a-en="$6.1B in 2001" data-a-es="$6,100 M en 2001"><div class="c">
+      <div class="yr">1996–2001</div>
+      <div class="en"><h2>An antibiotics boom, as the tax break starts to end</h2>
+      <p>In 1996 Congress began a ten-year phase-out of Section 936. In the same years antibiotic exports grew from <b>$0.28B to $6.1B</b>, 88% of it shipped to the U.S. mainland. At the 2001 peak Puerto Rico's share of this product was over 100 times its share of world trade (RCA 102).</p>
+      <p class="ctx"><span class="kind">World</span> In the 1990s and 2000s, the chemical and fermentation steps that make antibiotic ingredients moved toward lower-cost producers in Asia. China joined the World Trade Organization in December 2001.</p>
+      <p><span class="tag t-ev">Evidence</span></p></div>
+      <div class="es"><h2>Auge de antibióticos mientras empieza a terminar el incentivo</h2>
+      <p>En 1996 el Congreso inició la eliminación gradual de la Sección 936 en diez años. En esos mismos años las exportaciones de antibióticos crecieron de <b>$280 millones a $6,100 millones</b>, el 88% enviado a Estados Unidos continental. En el pico de 2001, la participación de Puerto Rico en este producto era más de 100 veces su participación en el comercio mundial (VCR 102).</p>
+      <p class="ctx"><span class="kind">Mundo</span> En los años 90 y 2000, los pasos químicos y de fermentación que producen los ingredientes de antibióticos se movieron hacia productores de menor costo en Asia. China entró a la Organización Mundial del Comercio en diciembre de 2001.</p>
+      <p><span class="tag t-ev">Evidencia</span></p></div>
+    </div></section>
+
+    <section class="step" data-era="1" data-m="v" data-f="antibio" data-b="2002-2005" data-e="2001,2006" data-ymax="7" data-a="2005:antibio" data-a-en="$0.68B in 2005" data-a-es="$680 M en 2005"><div class="c">
+      <div class="yr">2002–2005</div>
+      <div class="en"><h2>The biggest collapse in the data</h2>
+      <p>Antibiotics fall from $5.9B (2002) to <b>$0.68B (2005)</b>. Shipments to the U.S. mainland drop from $4.0B in 2003 to $0.16B in 2005; foreign sales hold at about $0.5B.</p>
+      <p>The end of 936, expiring patents and cheaper Asian production all fit the timing; our data cannot separate them.</p>
+      <p class="ctx"><span class="kind">World</span> Today China makes an estimated 80 to 90% of the world's antibiotic ingredients.</p>
+      <p><span class="tag t-ev">Evidence</span> collapse <span class="tag t-re">Reach</span> cause</p></div>
+      <div class="es"><h2>El mayor desplome en los datos</h2>
+      <p>Los antibióticos caen de $5,900 millones (2002) a <b>$680 millones (2005)</b>. Los envíos a Estados Unidos continental bajan de $4,000 millones en 2003 a $160 millones en 2005; las ventas al extranjero se mantienen cerca de $500 millones.</p>
+      <p>El fin de la 936, el vencimiento de patentes y la producción más barata en Asia coinciden en el tiempo; nuestros datos no pueden separarlos.</p>
+      <p class="ctx"><span class="kind">Mundo</span> Hoy China produce entre un 80 y un 90% de los ingredientes de antibióticos del mundo, según estimados.</p>
+      <p><span class="tag t-ev">Evidencia</span> desplome <span class="tag t-re">Hipótesis</span> causa</p></div>
+    </div></section>
+
+    <section class="step" data-era="1" data-m="v" data-f="pharma,meddev,vaccines" data-b="1996-2006" data-e="1996,2006"><div class="c">
+      <div class="yr">1996–2006</div>
+      <div class="en"><h2>The engine still grows</h2>
+      <p>While antibiotics collapse, packaged medicines and hormones grow from <b>$6.1B to $30.7B</b>, devices from $1.3B to $7.5B, and all goods exports from $22.2B to $58.8B by 2006, when the phase-out ends.</p>
+      <p>Plants tell another story: one study attributes about half of a 34% fall in pharma and device establishments (1995 to 2017) to the end of 936. Export dollars are not jobs.</p>
+      <p><span class="tag t-ev">Evidence</span> growth <span class="tag t-re">Reach</span> cause. Part of the 2003 jump in all goods is our change of data source.</p></div>
+      <div class="es"><h2>El motor sigue creciendo</h2>
+      <p>Mientras los antibióticos se desploman, los medicamentos envasados y hormonas crecen de <b>$6,100 a $30,700 millones</b>, los equipos médicos de $1,300 a $7,500 millones y todas las exportaciones de bienes de $22,200 a $58,800 millones hasta 2006, cuando termina la eliminación.</p>
+      <p>Las plantas cuentan otra historia: un estudio atribuye cerca de la mitad de una caída de 34% en establecimientos farmacéuticos y de equipos médicos (1995 a 2017) al fin de la 936. Los dólares exportados no son empleos.</p>
+      <p><span class="tag t-ev">Evidencia</span> crecimiento <span class="tag t-re">Hipótesis</span> causa. Parte del salto de 2003 se debe a nuestro cambio de fuente de datos.</p></div>
+    </div></section>
+
+    <section class="step" data-era="1" data-m="v" data-f="meddev" data-b="2004-2008" data-ymax="9" data-a="2006:meddev" data-a-en="$7.5B in 2006" data-a-es="$7,500 M en 2006"><div class="c">
+      <div class="yr">2004–2008</div>
+      <div class="en"><h2>A spike in medical devices</h2>
+      <p>Devices jump from $4.6B (2004) to <b>$7.5B (2006)</b>, then fall back to $4.3B (2008). Specialization briefly reaches RCA 17.</p>
+      <p>Before telling this as a real event, we need to rule out a code or reporting change.</p>
+      <p><span class="tag t-ck">Check</span></p></div>
+      <div class="es"><h2>Un salto en equipos médicos</h2>
+      <p>Los equipos médicos suben de $4,600 millones (2004) a <b>$7,500 millones (2006)</b> y vuelven a $4,300 millones (2008). La especialización llega por un momento a VCR 17.</p>
+      <p>Antes de contarlo como un hecho real, hay que descartar un cambio de código o de reporte.</p>
+      <p><span class="tag t-ck">Verificar</span></p></div>
+    </div></section>
+
+    <section class="step" data-era="1" data-m="r" data-f="sulfa" data-b="1999-2013" data-a="2002:sulfa" data-a-en="#2 in the world" data-a-es="2.º del mundo"><div class="c">
+      <div class="yr">1999–2013</div>
+      <div class="en"><h2>A tiny ingredient, world class</h2>
+      <p>Sulfonamides are too small to see in dollars, so the chart switches to specialization. RCA climbs from 0.2 (1996) to <b>21 in 2002</b>, when Puerto Rico is the world's second-largest exporter, and peaks at 26 in 2013 ($662M).</p>
+      <p>97% of foreign sales go to one country. That is what one plant shipping to one buyer looks like, so we show no more detail.</p>
+      <p><span class="tag t-ev">Evidence</span><span class="tag t-ck">Check</span></p></div>
+      <div class="es"><h2>Un ingrediente pequeño, de nivel mundial</h2>
+      <p>Las sulfonamidas son muy pequeñas para verse en dólares, así que la gráfica pasa a especialización. La VCR sube de 0.2 (1996) a <b>21 en 2002</b>, cuando Puerto Rico es el segundo exportador del mundo, y llega a 26 en 2013 ($662 millones).</p>
+      <p>El 97% de las ventas al extranjero va a un solo país. Así se ve una planta que envía a un solo comprador, por eso no mostramos más detalle.</p>
+      <p><span class="tag t-ev">Evidencia</span><span class="tag t-ck">Verificar</span></p></div>
+    </div></section>
+
+    <section class="step" data-era="1" data-m="v" data-f="vaccines,pharma" data-b="2008-2010" data-e="2008,2009" data-a="2009:vaccines" data-a-en="$7.2B in 2009" data-a-es="$7,200 M en 2009"><div class="c">
+      <div class="yr">2008–2010</div>
+      <div class="en"><h2>A world crisis, then a pandemic</h2>
+      <p>All goods exports fall 6.7% in 2009 and packaged medicines slip from $34.5B to $31.6B. Vaccines move the other way, from $3.6B (2008) to <b>$7.2B (2009)</b>.</p>
+      <p class="ctx"><span class="kind">World</span> The global financial crisis (2008) cut demand everywhere; the H1N1 flu pandemic (2009) raised demand for vaccines.</p>
+      <p><span class="tag t-ev">Evidence</span> changes <span class="tag t-re">Reach</span> links to the events</p></div>
+      <div class="es"><h2>Una crisis mundial y luego una pandemia</h2>
+      <p>Las exportaciones de bienes caen 6.7% en 2009 y los medicamentos envasados bajan de $34,500 a $31,600 millones. Las vacunas van al revés: de $3,600 millones (2008) a <b>$7,200 millones (2009)</b>.</p>
+      <p class="ctx"><span class="kind">Mundo</span> La crisis financiera global (2008) redujo la demanda en todas partes; la pandemia de influenza H1N1 (2009) aumentó la demanda de vacunas.</p>
+      <p><span class="tag t-ev">Evidencia</span> cambios <span class="tag t-re">Hipótesis</span> vínculo con los eventos</p></div>
+    </div></section>
+
+    <section class="step" id="s-act154" data-era="2" data-m="v" data-f="vaccines,pharma" data-b="2010-2012" data-e="2011,2012"><div class="c">
+      <div class="yr">2010–2012</div>
+      <div class="en"><h2>A new island tax and a patent cliff</h2>
+      <p><button class="term" data-t="act154">Act 154</button> (October 2010) put a 4% excise on multinational manufacturers from 2011. That year all exports fall 13.9%, vaccines drop to $2.8B and medicines lose $3.2B.</p>
+      <p class="ctx"><span class="kind">World</span> Around 2010 to 2012 many best-selling drugs lost patent protection, and companies closed or merged plants worldwide.</p>
+      <p><span class="tag t-re">Reach</span> the end of the H1N1 surge fits the drop just as well</p></div>
+      <div class="es"><h2>Un nuevo impuesto local y el fin de patentes</h2>
+      <p>La <button class="term" data-t="act154">Ley 154</button> (octubre de 2010) impuso un arbitrio de 4% a manufactureras multinacionales desde 2011. Ese año las exportaciones caen 13.9%, las vacunas bajan a $2,800 millones y los medicamentos pierden $3,200 millones.</p>
+      <p class="ctx"><span class="kind">Mundo</span> Entre 2010 y 2012 muchos medicamentos de gran venta perdieron la protección de su patente, y las empresas cerraron o fusionaron plantas en todo el mundo.</p>
+      <p><span class="tag t-re">Hipótesis</span> el fin del auge de H1N1 explica la caída igual de bien</p></div>
+    </div></section>
+
+    <section class="step" data-era="2" data-m="v" data-f="vaccines,pharma" data-b="2012-2013" data-e="2013" data-a="2013:vaccines" data-a-en="+$8.2B in one year" data-a-es="+$8,200 M en un año"><div class="c">
+      <div class="yr">2013</div>
+      <div class="en"><h2>The swap: pills down, vaccines up</h2>
+      <p>In one year packaged medicines and hormones fall <b>$7.4B</b> while vaccines rise <b>$8.2B</b>, the biggest turnover in the data. There was no HS code revision in 2013, and Act 2-2013 fixed the island's excise at 4%.</p>
+      <p>Is this companies reclassifying products, or a real move to biologics? That year the government said it would pursue biologics after patent expirations hit plants.</p>
+      <p><span class="tag t-ck">Check</span> our main question for CNE</p></div>
+      <div class="es"><h2>El intercambio: bajan las pastillas, suben las vacunas</h2>
+      <p>En un año, los medicamentos envasados y hormonas caen <b>$7,400 millones</b> mientras las vacunas suben <b>$8,200 millones</b>, el mayor movimiento en los datos. No hubo revisión de códigos HS en 2013, y la Ley 2-2013 fijó el arbitrio en 4%.</p>
+      <p>¿Las empresas reclasificaron productos o hubo un cambio real hacia biológicos? Ese año el gobierno anunció que buscaría manufactura de biológicos tras el impacto del vencimiento de patentes.</p>
+      <p><span class="tag t-ck">Verificar</span> nuestra pregunta principal para el CNE</p></div>
+    </div></section>
+
+    <section class="step" data-era="2" data-m="u" data-f="pharma,vaccines,antibio" data-b="1995-2024" data-a="2024:pharma" data-a-en="49% in 2024" data-a-es="49% en 2024"><div class="c">
+      <div class="yr">1995–2024</div>
+      <div class="en"><h2>The engine turns outward</h2>
+      <p>In 1995, 97% of packaged medicines went to the U.S. mainland; by 2024 only <b>49%</b> did, while Europe and Japan bought the rest. Antibiotics went from 88% U.S. (2001) to none. Vaccines went mostly abroad from 2003 to 2010, then about 93% to the U.S. after 2011.</p>
+      <p>Where a product goes can depend on where the same company has its other plants, not on who uses it. See <button class="term" data-t="tp">transfer pricing</button>.</p>
+      <p><span class="tag t-ev">Evidence</span></p></div>
+      <div class="es"><h2>El motor mira hacia afuera</h2>
+      <p>En 1995, el 97% de los medicamentos envasados iba a Estados Unidos continental; en 2024 solo el <b>49%</b>, y Europa y Japón compraban el resto. Los antibióticos pasaron de 88% a EE. UU. (2001) a nada. Las vacunas iban mayormente al extranjero de 2003 a 2010, y luego cerca de un 93% a EE. UU. desde 2011.</p>
+      <p>El destino puede depender de dónde la misma empresa tiene sus otras plantas, no de quién usa el producto. Ver <button class="term" data-t="tp">precios de transferencia</button>.</p>
+      <p><span class="tag t-ev">Evidencia</span></p></div>
+    </div></section>
+
+    <section class="step" data-era="2" data-m="v" data-f="meddev,vaccines,pharma" data-b="2015-2018" data-e="2016,2017" data-a="2018:meddev" data-a-en="Devices peak 2018" data-a-es="Pico de equipos 2018"><div class="c">
+      <div class="yr">2016–2018</div>
+      <div class="en"><h2>Bankruptcy, a hurricane and a new U.S. tax law</h2>
+      <p>All exports peak at <b>$71.7B in 2016</b>. PROMESA puts the island's debt under a federal board, the government files for bankruptcy, and Hurricane Maria hits in September 2017. Exports fall 11% in 2017, yet devices reach their peak, $7.7B, in 2018.</p>
+      <p>Maria temporarily shut Baxter's three plants on the island and caused IV-bag shortages across the U.S. mainland.</p>
+      <p class="ctx"><span class="kind">U.S.</span> The December 2017 Tax Cuts and Jobs Act added a tax on profits from intellectual property held abroad. For federal tax, Puerto Rico counts as foreign, and the island's governor said the law hindered Puerto Rico's recovery.</p>
+      <p><span class="tag t-nc">Not checked</span> yearly data; monthly IEPR data could check Maria</p></div>
+      <div class="es"><h2>Quiebra, un huracán y una nueva ley contributiva federal</h2>
+      <p>Las exportaciones llegan a su máximo, <b>$71,700 millones en 2016</b>. PROMESA pone la deuda bajo una junta federal, el gobierno se acoge a quiebra y el huracán María golpea en septiembre de 2017. Las exportaciones caen 11% en 2017, pero los equipos médicos llegan a su pico, $7,700 millones, en 2018.</p>
+      <p>María cerró temporalmente las tres plantas de Baxter en la isla y causó escasez de bolsas de suero en hospitales de Estados Unidos continental.</p>
+      <p class="ctx"><span class="kind">EE. UU.</span> La reforma contributiva federal de diciembre de 2017 añadió un impuesto a ganancias de propiedad intelectual en el extranjero. Para el impuesto federal, Puerto Rico cuenta como extranjero, y el gobernador dijo que la ley afectó la recuperación de la isla.</p>
+      <p><span class="tag t-nc">Sin verificar</span> datos anuales; los datos mensuales del IEPR podrían comprobar el efecto de María</p></div>
+    </div></section>
+
+    <section class="step" data-era="2" data-m="p" data-f="all" data-b="2013-2024"><div class="c">
+      <div class="yr">2013–2024</div>
+      <div class="en"><h2>What replaced the pills is more complex</h2>
+      <p>Vaccines move from the 85th to the <b>95th percentile</b> of product complexity. Antibiotics sit at the 96th, sulfonamides at the 99th, packaged medicines near the 79th and devices near the 76th.</p>
+      <p><span class="tag t-ev">Evidence</span></p></div>
+      <div class="es"><h2>Lo que reemplazó a las pastillas es más complejo</h2>
+      <p>Las vacunas pasan del percentil 85 al <b>95</b> de complejidad. Los antibióticos están en el 96, las sulfonamidas en el 99, los medicamentos envasados cerca del 79 y los equipos médicos cerca del 76.</p>
+      <p><span class="tag t-ev">Evidencia</span></p></div>
+    </div></section>
+
+    <section class="step" data-era="2" data-m="r" data-f="antibio,sulfa" data-b="2019-2024" data-e="2020" data-a="2020:antibio" data-a-en="RCA 0.3 in 2020" data-a-es="VCR 0.3 en 2020"><div class="c">
+      <div class="yr">2019–2024</div>
+      <div class="en"><h2>COVID-19, and small products swing hard</h2>
+      <p>Antibiotics fall to <b>$12M in 2020</b> (RCA 0.3, no longer specialized), then recover to $218M in 2024, almost all to two foreign countries. Sulfonamides swing from $586M (2019) to $65M (2021).</p>
+      <p>Across the cluster, hormone sales to foreign buyers fall $1.95B in 2020 while vaccines rise $1.7B, and chemicals reach their highest share of exports, 81.8%.</p>
+      <p class="ctx"><span class="kind">World</span> The pandemic disrupted supply chains and pushed governments to bring medicine production closer to home.</p>
+      <p><span class="tag t-ev">Evidence</span> values <span class="tag t-re">Reach</span> cause</p></div>
+      <div class="es"><h2>COVID-19, y los productos pequeños se mueven con fuerza</h2>
+      <p>Los antibióticos caen a <b>$12 millones en 2020</b> (VCR 0.3, ya sin especialización) y se recuperan a $218 millones en 2024, casi todo a dos países. Las sulfonamidas pasan de $586 millones (2019) a $65 millones (2021).</p>
+      <p>En el conjunto, las ventas de hormonas al extranjero caen $1,950 millones en 2020 mientras las vacunas suben $1,700 millones, y los químicos llegan a su mayor parte de las exportaciones, 81.8%.</p>
+      <p class="ctx"><span class="kind">Mundo</span> La pandemia interrumpió cadenas de suministro y llevó a los gobiernos a acercar la producción de medicinas.</p>
+      <p><span class="tag t-ev">Evidencia</span> valores <span class="tag t-re">Hipótesis</span> causa</p></div>
+    </div></section>
+
+    <section class="step" data-era="2" data-m="r" data-f="all" data-b="2022-2025" data-e="2022,2025"><div class="c">
+      <div class="yr">2022–2025</div>
+      <div class="en"><h2>Still specialized, but below every peak</h2>
+      <p>Act 52 (2022) let companies swap the 4% excise for an income tax, and Hurricane Fiona hit that September, with no visible drop in exports. All five products stay above RCA 4, yet each is far below its peak: antibiotics 102 to 8.3, vaccines 53 to 30, medicines 38 to 12.7, sulfonamides 26 to 4.9, devices 17 to 9.6.</p>
+      <p class="ctx"><span class="kind">U.S.</span> In 2025, as tariffs on medicines were proposed, foreign exports fell 19% while shipments to the U.S. mainland rose 14%. RCA for 2025 is not available yet.</p>
+      <p><span class="tag t-re">Reach</span></p></div>
+      <div class="es"><h2>Todavía especializados, pero por debajo de cada pico</h2>
+      <p>La Ley 52 (2022) permitió cambiar el arbitrio de 4% por una contribución sobre ingresos, y el huracán Fiona golpeó ese septiembre, sin caída visible en las exportaciones. Los cinco productos siguen por encima de VCR 4, pero cada uno está muy por debajo de su pico: antibióticos de 102 a 8.3, vacunas de 53 a 30, medicamentos de 38 a 12.7, sulfonamidas de 26 a 4.9, equipos de 17 a 9.6.</p>
+      <p class="ctx"><span class="kind">EE. UU.</span> En 2025, con propuestas de aranceles a medicamentos, las exportaciones al extranjero cayeron 19% y los envíos a Estados Unidos continental subieron 14%. La VCR de 2025 aún no está disponible.</p>
+      <p><span class="tag t-re">Hipótesis</span></p></div>
+    </div></section>
+
+    <section class="step" id="s-next" data-era="3" data-m="r" data-f="all" data-b="2022-2022"><div class="c">
+      <div class="en"><div class="yr">Opportunities to investigate</div><h2>What could come next?</h2>
+      <p>The <button class="term" data-t="space">product space</button> links products that the same countries tend to export together. Close neighbours that Puerto Rico does not yet specialize in (RCA in 2022):</p></div>
+      <div class="es"><div class="yr">Oportunidades para investigar</div><h2>¿Qué podría venir?</h2>
+      <p>El <button class="term" data-t="space">espacio de productos</button> conecta productos que los mismos países suelen exportar juntos. Vecinos cercanos en los que Puerto Rico aún no se especializa (VCR en 2022):</p></div>
+      <div style="overflow-x:auto"><table class="nb">
+        <thead><tr><th><span class="en">From</span><span class="es">Desde</span></th><th><span class="en">Neighbour</span><span class="es">Vecino</span></th><th>RCA</th></tr></thead>
+        <tbody>
+          <tr><td><span class="en">Devices</span><span class="es">Equipos</span></td><td><span class="en">Lab analysis instruments (9027)</span><span class="es">Instrumentos de análisis (9027)</span></td><td>0.29</td></tr>
+          <tr><td><span class="en">Devices</span><span class="es">Equipos</span></td><td><span class="en">Liquid and gas meters (9026)</span><span class="es">Medidores de líquidos y gases (9026)</span></td><td>0.57</td></tr>
+          <tr><td><span class="en">Devices</span><span class="es">Equipos</span></td><td><span class="en">Enzymes (3507)</span><span class="es">Enzimas (3507)</span></td><td>0</td></tr>
+          <tr><td><span class="en">Sulfonamides</span><span class="es">Sulfonamidas</span></td><td><span class="en">Nucleic acids (2934), $2.3B in 2010</span><span class="es">Ácidos nucleicos (2934), $2,300 M en 2010</span></td><td>0.29</td></tr>
+          <tr><td><span class="en">Vaccines</span><span class="es">Vacunas</span></td><td><span class="en">Polyamides (3908)</span><span class="es">Poliamidas (3908)</span></td><td>0.06</td></tr>
+        </tbody></table></div>
+      <div class="en"><p>Some links are noise: antibiotics' nearest neighbours include wool yarn and conveyor belts, because we used one year of data. A link is a question, not a business plan. To judge one, we would need to know:</p>
+      <ul><li>Are there local firms and suppliers already close to it?</li><li>Do workers have the skills, and who trains them?</li><li>What would power, water, shipping and the Jones Act cost?</li><li>Who would buy it, and at what price?</li><li>Would jobs and wages stay on the island, or only export values?</li></ul>
+      <p><span class="tag t-re">Reach</span></p></div>
+      <div class="es"><p>Algunos vínculos son ruido: entre los vecinos de los antibióticos aparecen hilo de lana y correas transportadoras, porque usamos un solo año de datos. Un vínculo es una pregunta, no un plan de negocios. Para evaluarlo habría que saber:</p>
+      <ul><li>¿Hay empresas y suplidores locales cerca de ese producto?</li><li>¿Tienen los trabajadores las destrezas y quién los adiestra?</li><li>¿Cuánto costarían energía, agua, transporte y la Ley Jones?</li><li>¿Quién lo compraría y a qué precio?</li><li>¿Se quedarían en la isla los empleos y salarios, o solo los valores exportados?</li></ul>
+      <p><span class="tag t-re">Hipótesis</span></p></div>
+    </div></section>
+
+    <section class="step" data-era="3" data-m="v" data-f="all" data-x="1"><div class="c">
+      <div class="en"><h2>Explore it yourself</h2>
+      <p>Switch the measure, turn products on and off, and hover or tap the chart to read each year and its events. On wide screens every event line is labelled.</p></div>
+      <div class="es"><h2>Explóralo tú</h2>
+      <p>Cambia la medida, activa o quita productos y pasa el cursor o toca la gráfica para ver cada año y sus eventos. En pantallas anchas cada evento tiene su nombre.</p></div>
+    </div></section>
+  </div>
+</main>
+
+<div class="gloss" id="gloss" role="dialog" aria-live="polite"></div>
+
+<footer class="foot">
+  <div><h3><span class="en">Data and limits</span><span class="es">Datos y límites</span></h3>
+  <p class="en">Exports by HS4 product, 1995 to 2025: U.S. Census files (to 2002) and the Puerto Rico Institute of Statistics (IEPR, from 2003), with world trade, PCI and RCA from the Atlas of Economic Complexity (Harvard Growth Lab). Values in current US$, including shipments to the U.S. mainland. 2025 has trade values only. Groups (3004 + 2937, 9018 + 9021) add values; their RCA is the group's. Pharma values can reflect transfer prices between related companies. For exploration only, not investment or policy advice. Data: <a href="series.csv">series.csv</a>, <a href="series.json">series.json</a>.</p>
+  <p class="es">Exportaciones por producto HS4, 1995 a 2025: archivos del Negociado del Censo de EE. UU. (hasta 2002) y del Instituto de Estadísticas de Puerto Rico (IEPR, desde 2003), con comercio mundial, PCI y VCR del Atlas of Economic Complexity (Harvard Growth Lab). Valores en dólares corrientes, incluidos los envíos a Estados Unidos continental. 2025 solo tiene valores. Los grupos (3004 + 2937, 9018 + 9021) suman valores; su VCR es la del grupo. Los valores farmacéuticos pueden reflejar precios de transferencia entre empresas relacionadas. Solo para exploración; no es consejo de inversión ni de política pública. Traducción preliminar, pendiente de revisión por hablantes nativos. Datos: <a href="series.csv">series.csv</a>, <a href="series.json">series.json</a>.</p></div>
+  <div><h3><span class="en">Puerto Rican and U.S. policy</span><span class="es">Política de Puerto Rico y EE. UU.</span></h3><ul>
+  <li><a href="https://kenoja.github.io/pr-export-story/">Team meeting brief and data</a></li>
+  <li><a href="https://www.nber.org/papers/w29107">Feliciano and Chen, NBER w29107: Section 936 and pharma plants</a></li>
+  <li><a href="https://www.nber.org/papers/w25516">NBER w25516: 57% of 936 credits to chemical firms</a></li>
+  <li><a href="https://www.cnbc.com/2017/09/26/heres-how-an-obscure-tax-change-sank-puerto-ricos-economy.html">CNBC: the 1996 phase-out law</a></li>
+  <li><a href="https://hacienda.pr.gov/node/548">Hacienda: Act 154 and Act 2-2013</a></li>
+  <li><a href="https://globaltaxnews.ey.com/news/2022-5643-puerto-rico-enacts-legislation-allowing-companies-to-replace-4-percent-excise-tax-on-foreign-corporations-with-new-possibly-creditable-tax-on-industrial-development-income">EY: Act 52-2022</a></li>
+  <li><a href="https://www.foxbusiness.com/politics/tax-reform-in-us-hinders-puerto-rico-recovery-gov-rossello">Fox Business: the governor on the 2017 U.S. tax law</a></li>
+  <li><a href="https://www.biopharma-reporter.com/Article/2013/12/04/Puerto-Rico-Gov-to-pursue-biomanufacturing-to-counter-recession">BioPharma Reporter (2013): government to pursue biologics</a></li>
+  </ul></div>
+  <div><h3><span class="en">World events and industry</span><span class="es">Eventos mundiales e industria</span></h3><ul>
+  <li><a href="https://www.aging.senate.gov/download/testimony_harjivan-031126pdf?download=1">Senate Aging Committee testimony: ingredient production moving to Asia</a></li>
+  <li><a href="https://prosperousamerica.org/wp-content/uploads/2026/04/CPA-Economics-Report-Foreign-Control-of-Antibiotic-Supply-U.S.-and-European-Import-Reliance-and-Systemic-Vulnerabilities.pdf">CPA report (2026): China's share of antibiotic ingredients</a></li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12495497/">JAMA Health Forum (2025): where U.S. antibiotics come from</a></li>
+  <li><a href="https://www.npr.org/sections/health-shots/2017/11/15/564203110/hurricane-damage-to-manufacturers-in-puerto-rico-affects-mainland-hospitals-too">NPR (2017): Maria and the IV-bag shortage</a></li>
+  <li><a href="https://pharmaboardroom.com/?p=88125">PharmaBoardroom: devices began with Baxter in the 1950s</a></li>
+  <li>Hidalgo, Klinger, Barabási and Hausmann (2007), The Product Space Conditions the Development of Nations, Science 317</li>
+  </ul></div>
+</footer>
+
+<script>
+window.PR_DATA={"years": [1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "total_bn": [23.35, 22.18, 27.66, 31.22, 37.47, 42.87, 46.47, 50.27, 55.46, 54.64, 56.48, 58.84, 61.97, 63.22, 58.96, 64.68, 55.71, 57.93, 60.92, 66.16, 70.29, 71.72, 63.85, 62.25, 64.08, 59.3, 57.38, 60.18, 64.68, 58.04, 62.5], "products": [{"id": "pharma", "hs": "3004+2937", "name_en": "Packaged medicines + hormones", "name_es": "Medicamentos envasados + hormonas", "value_bn": [6.079, 6.062, 9.646, 12.297, 15.157, 18.871, 22.006, 25.13, 29.695, 31.18, 31.068, 30.741, 34.785, 34.517, 31.604, 35.87, 32.699, 30.407, 23.035, 22.418, 23.94, 20.151, 18.205, 19.104, 20.654, 17.275, 17.064, 16.49, 19.133, 15.6, 14.12], "rca": [30.01, 29.71, 35.75, 33.73, 31.51, 37.78, 29.86, 26.4, 27.49, 28.85, 28.76, 27.5, 29.43, 29.63, 22.13, 29.01, 34.44, 30.79, 22.22, 19, 17.48, 13.76, 14.92, 16.58, 15.97, 12.68, 15.51, 14.7, 14.69, 12.72, null], "pci_pct": [73.2, 69.1, 76.1, 77.6, 76.8, 77, 78.6, 80.8, 79.6, 81.9, 82.4, 82.3, 81.7, 82.5, 81.1, 79.9, 79.1, 79.8, 78.9, 78.3, 78.3, 75.1, 78.2, 78.6, 76.1, 75.1, 77.6, 80.4, 80.4, 78.7, null], "us_share_pct": [97, 97.2, 97.5, 95.8, 92.5, 93.2, 89.7, 92.4, 90, 86.4, 88.7, 86.7, 85.7, 82.1, 74.6, 77.6, 75, 72.2, 65.3, 60.9, 61.9, 57.1, 59.4, 58, 51.1, 59.6, 52.4, 46.6, 48.7, 48.5, null]}, {"id": "vaccines", "hs": "3002", "name_en": "Serums and vaccines", "name_es": "Sueros y vacunas", "value_bn": [0.077, 0.063, 0.032, 0.032, 0.027, 0.031, 0.129, 0.313, 0.031, 0.027, 0.006, 0.273, 2.183, 3.606, 7.183, 6.511, 2.825, 7.617, 15.812, 20.709, 22.965, 30.246, 27.424, 25.604, 26.924, 28.631, 26.215, 28.87, 30.172, 27.195, 27.29], "rca": [2.41, 1.98, 0.824, 0.695, 0.456, 0.482, 1.44, 2.78, 0.213, 0.183, 0.036, 1.59, 9.99, 15.15, 20.81, 18.72, 10.43, 25.69, 47.94, 52.19, 47.55, 53.18, 48.96, 44.8, 39.83, 37.1, 28.91, 35.16, 33.1, 30.31, null], "pci_pct": [46.4, 48.3, 56, 63.2, 68.3, 51.5, 63.6, 62.3, 61.9, 67.2, 69.6, 81.3, 76.9, 81, 89.4, 82.5, 84.1, 88.4, 87.1, 87.5, 81, 85.4, 89.5, 81.7, 83.8, 90.3, 88.6, 92.3, 93.8, 94.8, null], "us_share_pct": [99.7, 96.5, 99.5, 99.7, 96.4, 99.6, 73.3, 96.6, 51.6, 7.5, 75.2, 4.4, 2.7, 16.2, 38.1, 47.9, 95.1, 94.5, 93.1, 90.8, 92.3, 93.3, 94.7, 93.5, 90.5, 90.4, 89.2, 85.5, 82.5, 73.2, null]}, {"id": "meddev", "hs": "9018+9021", "name_en": "Medical instruments + orthopedic appliances", "name_es": "Instrumentos médicos + aparatos ortopédicos", "value_bn": [1.327, 1.301, 1.643, 2.069, 1.794, 1.779, 1.825, 1.806, 3.621, 4.556, 7.217, 7.473, 5.543, 4.286, 4.641, 4.654, 4.628, 4.704, 5.068, 7.179, 7.661, 7.096, 6.554, 7.707, 7.394, 5.65, 5.15, 5.538, 6.218, 6.383, 6.3], "rca": [10.7, 10.32, 10.24, 10.5, 7.09, 6.72, 5.48, 4.68, 7.99, 10.57, 16.72, 17.07, 12.38, 9.14, 8.39, 8.46, 10.7, 10.2, 10.09, 12.58, 11.35, 9.71, 10.48, 12.67, 10.97, 8.76, 8.88, 9.82, 8.84, 9.61, null], "pci_pct": [82.3, 78, 74.6, 77.6, 81, 79.1, 80.8, 79.9, 76.7, 77.2, 75.5, 76.5, 77.6, 77.9, 74.2, 70.5, 74.9, 75.9, 73, 73.9, 72.4, 70.2, 73.3, 72.2, 69.4, 70.8, 72.2, 73, 78.5, 76.2, null], "us_share_pct": [80.4, 77.9, 83.3, 86.7, 85.9, 87.8, 89.5, 87.4, 92.2, 90.9, 93, 91.9, 87.4, 79.4, 77.5, 74.4, 76.7, 74.7, 76.1, 84.2, 83.7, 84.7, 85, 89.5, 92.8, 89.2, 90.7, 90.2, 90, 89.2, null]}, {"id": "antibio", "hs": "2941", "name_en": "Antibiotics", "name_es": "Antibióticos", "value_bn": [0.3563, 0.284, 0.6554, 1.2443, 3.1292, 4.8595, 6.0852, 5.91, 4.5604, 1.2919, 0.6793, 0.6501, 1.0662, 1.1373, 0.527, 0.3854, 0.4122, 0.4659, 0.3733, 0.2447, 0.2609, 0.0945, 0.1335, 0.1777, 0.1526, 0.0118, 0.0322, 0.0621, 0.1294, 0.218, 0.2285], "rca": [11.46, 9.42, 19.27, 30.66, 59.78, 86.88, 101.64, 87.61, 65.14, 22.97, 11.68, 11.82, 20.16, 21.53, 8.73, 7.01, 8.55, 12.38, 9.31, 6.4, 5.8, 1.95, 3.4, 4.79, 3.91, 0.325, 1.28, 2.47, 4.3, 8.26, null], "pci_pct": [68.1, 79.1, 68.9, 75, 77.1, 86.7, 88.6, 92.6, 89, 87.1, 82.1, 85.5, 91, 94.8, 96.5, 93.7, 93.6, 94.1, 95, 94.2, 93.3, 95.4, 94.5, 94.1, 95.4, 95.7, 93.8, 92.2, 93.4, 96.1, null], "us_share_pct": [68.7, 75.2, 77, 78.8, 89, 91.5, 87.6, 89.2, 88.4, 62.9, 23.3, 27, 34.2, 29.7, 41.6, 8.7, 4.2, 20.1, 0.6, 2.2, 1, 0.6, 1, 0.6, 0.4, 2.2, 0.2, 0, 0, 0, null]}, {"id": "sulfa", "hs": "2935", "name_en": "Sulfonamides", "name_es": "Sulfonamidas", "value_bn": [0.0039, 0.001, 0.0017, 0.0036, 0.054, 0.1736, 0.088, 0.3213, 0.1412, 0.0919, 0.1414, 0.1199, 0.2074, 0.2972, 0.2373, 0.2675, 0.3536, 0.6019, 0.6619, 0.3779, 0.3349, 0.3055, 0.2046, 0.2518, 0.5864, 0.1655, 0.0648, 0.2216, 0.1645, 0.0966, 0.1434], "rca": [0.835, 0.172, 0.224, 0.469, 5.46, 15.67, 6.17, 21.15, 8.61, 3.94, 6.68, 7.76, 11.24, 18.31, 9.31, 15.93, 19.93, 24.93, 26.44, 15.64, 9.13, 6.61, 6.63, 8.1, 16.71, 5.24, 2.56, 10.24, 7.58, 4.88, null], "pci_pct": [89.9, 98.6, 94.1, 95.5, 97.3, 98, 99.4, 97.5, 96.5, 99.7, 98.9, 96.6, 99, 99.1, 99, 98.5, 99.1, 99.1, 99.4, 97.8, 98.7, 98.7, 99.3, 98.6, 98.4, 94.8, 96.8, 95, 98.6, 98.6, null], "us_share_pct": [19.1, 35.2, 24.4, 36.5, 64.9, 65.2, 81.5, 57.3, 55.3, 6.2, 1.8, 7.4, 54.5, 43.4, 64, 43.3, 36.1, 25.6, 31.8, 28.9, 24, 29.3, 35.8, 24, 12.9, 25.8, 58.9, 14.8, 1.4, 0.3, null]}], "notes": "Values in current US$ billions, all destinations incl. U.S. mainland. 1995-2002 U.S. Census files, 2003+ IEPR; world data, PCI and RCA from the Atlas of Economic Complexity. 2025: values only. Groups add values; their RCA is the group's, their PCI percentile is value-weighted."};
+</script>
+<script>
+// The pharma engine: scroll-driven chart. Data comes from data/series.js (window.PR_DATA).
+{
+const D = window.PR_DATA;
+const Y = D.years;
+const COLS = { pharma: "--blue", vaccines: "--red", meddev: "--teal", antibio: "--plum", sulfa: "--ochre" };
+const SHORT = {
+  en: { pharma: "Medicines", vaccines: "Vaccines", meddev: "Devices", antibio: "Antibiotics", sulfa: "Sulfonamides" },
+  es: { pharma: "Medicamentos", vaccines: "Vacunas", meddev: "Equipos", antibio: "Antibióticos", sulfa: "Sulfonamidas" }
+};
+const S = D.products.map(p => ({ id: p.id, col: COLS[p.id], v: p.value_bn, r: p.rca, p: p.pci_pct, u: p.us_share_pct }));
+const TOT = D.total_bn;
+
+const EV = [
+  [1996, "p", "936 phase-out", "Eliminación 936"],
+  [2001, "w", "China joins WTO", "China entra a la OMC"],
+  [2006, "p", "936 ends", "Fin de la 936"],
+  [2008, "w", "Financial crisis", "Crisis financiera"],
+  [2009, "w", "H1N1", "H1N1"],
+  [2011, "p", "Act 154", "Ley 154"],
+  [2012, "w", "Patent expiries", "Fin de patentes"],
+  [2013, "p", "Act 2-2013", "Ley 2-2013"],
+  [2016, "p", "PROMESA", "PROMESA"],
+  [2017, "p", "Maria, U.S. tax law", "María, ley federal"],
+  [2020, "w", "COVID-19", "COVID-19"],
+  [2022, "p", "Act 52, Fiona", "Ley 52, Fiona"],
+  [2025, "p", "Tariffs", "Aranceles"]
+];
+
+const T = {
+  en: {
+    yl: {
+      v: "US$ billions, all destinations incl. U.S. mainland. Grey: all goods exports.",
+      r: "Revealed comparative advantage, log scale. Above 1: specialized; above 4: strong.",
+      p: "Complexity percentile: share of all products that are less complex (PCI).",
+      u: "Share of each product's exports shipped to the U.S. mainland."
+    },
+    spec: "specialized", strong: "strong", all: "All goods", sw: "Source switch: Census to IEPR",
+    gl: {
+      rca: ["Revealed comparative advantage (RCA)", "A product's share of Puerto Rico's exports divided by its share of world trade. Above 1 means Puerto Rico exports relatively more of it than the world does."],
+      pci: ["Product Complexity Index (PCI)", "How much know-how a product takes, judged by how few and how diversified the countries that export it are. It describes the product worldwide, not Puerto Rico's skill."],
+      hs: ["HS code", "The Harmonized System: the world's customs codes for goods. We use 4-digit codes, such as 3002 for vaccines."],
+      mainland: ["U.S. mainland shipments", "Goods sent from Puerto Rico to the 50 states. World trade statistics leave them out because Puerto Rico is inside U.S. customs; our data counts them as exports."],
+      s936: ["Section 936", "A 1976 U.S. tax credit that made profits of U.S. companies in Puerto Rico nearly free of federal income tax. It was phased out from 1996 to 2006."],
+      act154: ["Act 154 (2010)", "A Puerto Rico excise tax, 4% from 2011, on certain transactions of multinational companies with their manufacturers on the island."],
+      tp: ["Transfer pricing", "The price one part of a company charges another. Shipments between plants of the same firm can carry prices set partly for tax reasons, so export values may not equal what was produced locally."],
+      space: ["Product space", "A network linking products that the same countries tend to export together. Close neighbours often share skills and inputs, but a link does not show that an industry would work locally."]
+    }
+  },
+  es: {
+    yl: {
+      v: "Miles de millones de US$, todos los destinos incl. EE. UU. continental. Gris: todas las exportaciones.",
+      r: "Ventaja comparativa revelada, escala logarítmica. Más de 1: especializado; más de 4: fuerte.",
+      p: "Percentil de complejidad: parte de todos los productos que son menos complejos (PCI).",
+      u: "Parte de las exportaciones de cada producto enviada a Estados Unidos continental."
+    },
+    spec: "especializado", strong: "fuerte", all: "Todos los bienes", sw: "Cambio de fuente: Censo a IEPR",
+    gl: {
+      rca: ["Ventaja comparativa revelada (VCR)", "La participación de un producto en las exportaciones de Puerto Rico dividida entre su participación en el comercio mundial. Más de 1 significa que Puerto Rico lo exporta proporcionalmente más que el mundo."],
+      pci: ["Índice de Complejidad del Producto (PCI)", "Cuánto conocimiento requiere un producto, según cuán pocos y cuán diversificados son los países que lo exportan. Describe el producto en el mundo, no la destreza de Puerto Rico."],
+      hs: ["Código HS", "El Sistema Armonizado: los códigos aduaneros mundiales para bienes. Usamos códigos de 4 dígitos, como 3002 para vacunas."],
+      mainland: ["Envíos a EE. UU. continental", "Bienes enviados de Puerto Rico a los 50 estados. Las estadísticas mundiales no los cuentan porque Puerto Rico está dentro de la aduana de EE. UU.; nuestros datos los cuentan como exportaciones."],
+      s936: ["Sección 936", "Un crédito contributivo federal de 1976 que dejó casi libres de impuesto federal las ganancias de empresas estadounidenses en Puerto Rico. Se eliminó gradualmente de 1996 a 2006."],
+      act154: ["Ley 154 (2010)", "Un arbitrio de Puerto Rico, de 4% desde 2011, sobre ciertas transacciones de empresas multinacionales con sus manufactureras en la isla."],
+      tp: ["Precios de transferencia", "El precio que una parte de una empresa cobra a otra. Los envíos entre plantas de la misma empresa pueden llevar precios fijados en parte por razones contributivas, así que el valor exportado puede no igualar lo producido localmente."],
+      space: ["Espacio de productos", "Una red que conecta productos que los mismos países suelen exportar juntos. Los vecinos cercanos suelen compartir destrezas e insumos, pero un vínculo no demuestra que una industria funcionaría aquí."]
+    }
+  }
+};
+
+let lang = "en";
+try { const saved = localStorage.getItem("pr-lang"); if (saved === "es" || saved === "en") lang = saved; } catch (e) {}
+if (location.hash === "#es") lang = "es";
+
+const svg = document.getElementById("svg"), fig = document.getElementById("fig"), tip = document.getElementById("tip");
+const ser = document.getElementById("ser"), gloss = document.getElementById("gloss");
+const col = {}; S.forEach(s => col[s.id] = "var(" + s.col + ")");
+const st = { m: "v", f: S.map(s => s.id), b: null, e: [], a: null, ymax: null, x: false };
+let cur = null, anim = null, hover = null, geo = null;
+
+const val = (s, i, m) => { const x = s[m][i]; return x == null ? null : x; };
+function fmt(x, m) {
+  if (x == null) return "n/a";
+  if (m === "v") {
+    if (lang === "es") return x >= 1 ? "$" + (x * 1000).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " M" : "$" + Math.round(x * 1000) + " M";
+    return x >= 1 ? "$" + x.toFixed(1) + "B" : "$" + Math.round(x * 1000) + "M";
+  }
+  if (m === "r") return x.toFixed(x < 1 ? 2 : 1);
+  if (m === "u") return Math.round(x) + "%";
+  return lang === "es" ? "p. " + Math.round(x) : Math.round(x) + "th";
+}
+
+function drawSer() {
+  ser.innerHTML = S.map(s => `<button id="s-${s.id}" data-s="${s.id}" aria-pressed="${st.f.includes(s.id)}"><i style="background:var(${s.col})"></i>${SHORT[lang][s.id]}</button>`).join("");
+}
+
+function frame() {
+  const W = svg.clientWidth, H = svg.clientHeight, narrow = W < 560;
+  const m = { l: narrow ? 36 : 46, r: narrow ? 10 : 118, t: 50, b: 26 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const x = i => m.l + i / 30 * iw;
+  let y;
+  if (st.m === "v") { const top = st.ymax || 75; y = v => m.t + ih - Math.min(v, top * 1.04) / top * ih; }
+  else if (st.m === "r") { const lo = Math.log(.1), hi = Math.log(150); y = v => m.t + ih - (Math.log(Math.max(v, .1)) - lo) / (hi - lo) * ih; }
+  else if (st.m === "u") { y = v => m.t + ih - v / 100 * ih; }
+  else { y = v => m.t + ih - (Math.max(v, 40) - 40) / 60 * ih; }
+  return { W, H, m, iw, ih, x, y, narrow };
+}
+function target(g) {
+  const pix = {}, op = {};
+  S.forEach(s => {
+    pix[s.id] = Y.map((_, i) => { const v = val(s, i, st.m); return v == null ? null : g.y(v); });
+    op[s.id] = st.f.includes(s.id) ? 1 : .12;
+  });
+  const tot = TOT.map(v => st.m === "v" ? g.y(v) : g.m.t + g.ih);
+  return { pix, op, tot, totOp: st.m === "v" ? 1 : 0 };
+}
+const lerp = (a, b, k) => a + (b - a) * k;
+function mix(A, B, k) {
+  const o = { pix: {}, op: {}, tot: B.tot.map((v, i) => lerp(A.tot[i], v, k)), totOp: lerp(A.totOp, B.totOp, k) };
+  S.forEach(s => {
+    o.pix[s.id] = B.pix[s.id].map((v, i) => { const a = A.pix[s.id][i]; return v == null ? null : a == null ? v : lerp(a, v, k); });
+    o.op[s.id] = lerp(A.op[s.id], B.op[s.id], k);
+  });
+  return o;
+}
+function ticks() {
+  const t = [];
+  if (st.m === "v") {
+    const top = st.ymax || 75, step = top > 40 ? 20 : top > 12 ? 5 : top > 7 ? 2 : 1;
+    for (let v = 0; v <= top + .01; v += step) t.push([v, lang === "es" ? "$" + (v * 1000).toLocaleString("en-US") + "M" : "$" + v + "B"]);
+    return t;
+  }
+  if (st.m === "r") return [[.1, "0.1"], [.3, "0.3"], [1, "1"], [4, "4"], [10, "10"], [30, "30"], [100, "100"]];
+  if (st.m === "u") return [[0, "0%"], [25, "25%"], [50, "50%"], [75, "75%"], [100, "100%"]];
+  return [[40, lang === "es" ? "p. 40" : "40th"], [60, lang === "es" ? "p. 60" : "60th"], [80, lang === "es" ? "p. 80" : "80th"], [100, lang === "es" ? "p. 100" : "100th"]];
+}
+function path(arr, g) {
+  let d = "", pen = false;
+  arr.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + g.x(i).toFixed(1) + "," + v.toFixed(1); pen = true; });
+  return d;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function render(c) {
+  const g = geo; if (!g || g.W < 10 || !c) return;
+  const { m, x, ih, iw, W } = g; let h = "";
+  ticks().forEach(([v, l]) => {
+    const yy = g.y(v), ref = st.m === "r" && (v === 1 || v === 4);
+    h += `<line x1="${m.l}" x2="${m.l + iw}" y1="${yy}" y2="${yy}" stroke="var(${ref ? "--mut" : "--rule"})" ${ref ? 'stroke-dasharray="4 4"' : ""}/><text x="${m.l - 6}" y="${yy + 4}" text-anchor="end">${l}</text>`;
+    if (ref && !g.narrow) h += `<text x="${m.l + 6}" y="${yy - 5}">${v === 1 ? T[lang].spec : T[lang].strong}</text>`;
+  });
+  Y.forEach((yr, i) => { if (yr % (g.narrow ? 10 : 5) === 0) h += `<text x="${x(i)}" y="${g.H - 6}" text-anchor="middle">${yr}</text>`; });
+  if (st.b) {
+    const x0 = Math.max(x(st.b[0] - 1995 - .5), m.l), x1 = Math.min(x(Math.min(st.b[1], 2025) - 1995 + .5), m.l + iw);
+    h += `<rect x="${x0}" y="${m.t}" width="${Math.max(0, x1 - x0)}" height="${ih}" fill="var(--band)"/>`;
+  }
+  let row = 0; const all = st.x && W >= 760;
+  EV.forEach(([yr, k, en, es]) => {
+    const xx = x(yr - 1995), hot = st.e.includes(yr), lab = hot || all;
+    h += `<g class="ev ${k === "w" ? "w" : ""}"><line x1="${xx}" x2="${xx}" y1="${m.t - 4}" y2="${m.t + ih}" stroke="var(${hot ? "--ink" : "--mut"})" stroke-opacity="${hot ? .7 : .25}" stroke-dasharray="${k === "w" ? "1 4" : "4 3"}" stroke-linecap="round"/>`;
+    if (lab) {
+      const ty = 13 + (row++ % 3) * 14, anc = xx > W - m.r - 50 ? "end" : xx < m.l + 50 ? "start" : "middle";
+      h += `<text x="${xx}" y="${ty}" text-anchor="${anc}">${lang === "es" ? es : en}</text>`;
+    }
+    h += "</g>";
+  });
+  if (c.totOp > .01) h += `<path d="${path(c.tot, g)}L${x(30)},${m.t + ih}L${x(0)},${m.t + ih}Z" fill="var(--tot)" opacity="${c.totOp}"/>`;
+  S.slice().sort((a, b) => c.op[a.id] - c.op[b.id]).forEach(s => {
+    h += `<path d="${path(c.pix[s.id], g)}" fill="none" stroke="${col[s.id]}" stroke-width="${c.op[s.id] > .5 ? 3 : 2}" stroke-linejoin="round" stroke-linecap="round" opacity="${c.op[s.id]}"/>`;
+  });
+  if (!g.narrow) {
+    const labs = S.filter(s => c.op[s.id] > .5).map(s => {
+      const a = c.pix[s.id]; let i = a.length - 1; while (i > 0 && a[i] == null) i--;
+      return { s, yy: a[i], xx: x(i) };
+    }).filter(o => o.yy != null).sort((p, q) => p.yy - q.yy);
+    for (let i = 1; i < labs.length; i++) if (labs[i].yy - labs[i - 1].yy < 16) labs[i].yy = labs[i - 1].yy + 16;
+    labs.forEach(o => h += `<text class="lab" x="${o.xx + 8}" y="${o.yy + 4}" style="fill:${col[o.s.id]}">${SHORT[lang][o.s.id]}</text>`);
+  }
+  if (st.a && !anim) {
+    const [yr, id, en, es] = st.a, i = yr - 1995, s = S.find(z => z.id === id), v = s ? val(s, i, st.m) : null;
+    if (v != null) {
+      const px = x(i), py = g.y(v), ty = py > m.t + 40 ? py - 14 : py + 22;
+      const anc = px > W - m.r - 90 ? "end" : px < m.l + 90 ? "start" : "middle";
+      h += `<circle cx="${px}" cy="${py}" r="5" fill="${col[id]}" stroke="var(--bg)" stroke-width="2"/><text x="${px}" y="${ty}" text-anchor="${anc}" style="fill:var(--ink);font-weight:600">${esc(lang === "es" ? es : en)}</text>`;
+    }
+  }
+  if (hover != null) {
+    const xx = x(hover);
+    h += `<line x1="${xx}" x2="${xx}" y1="${m.t}" y2="${m.t + ih}" stroke="var(--ink)" stroke-opacity=".5"/>`;
+    S.forEach(s => { const v = c.pix[s.id][hover]; if (v != null && c.op[s.id] > .5) h += `<circle cx="${xx}" cy="${v}" r="4" fill="${col[s.id]}" stroke="var(--bg)" stroke-width="2"/>`; });
+  }
+  svg.innerHTML = h;
+}
+
+function apply(instant) {
+  geo = frame(); const Tg = target(geo);
+  document.getElementById("ylab").textContent = T[lang].yl[st.m];
+  document.querySelectorAll(".met button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === st.m));
+  S.forEach(s => { const b = document.getElementById("s-" + s.id); if (b) b.setAttribute("aria-pressed", st.f.includes(s.id)); });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!cur || instant || reduce) { if (anim) cancelAnimationFrame(anim); anim = null; cur = Tg; render(cur); return; }
+  const A = cur, t0 = performance.now();
+  const run = now => {
+    const k = Math.min(1, (now - t0) / 650), e = k < .5 ? 2 * k * k : 1 - ((-2 * k + 2) ** 2) / 2;
+    cur = mix(A, Tg, e); anim = k < 1 ? requestAnimationFrame(run) : null; render(cur);
+  };
+  if (anim) cancelAnimationFrame(anim);
+  anim = requestAnimationFrame(run);
+}
+
+const eras = [...document.querySelectorAll("#eras button")];
+function fromStep(el) {
+  const d = el.dataset;
+  st.m = d.m || "v";
+  st.f = d.f === "all" || !d.f ? S.map(s => s.id) : d.f.split(",");
+  st.b = d.b ? d.b.split("-").map(Number) : null;
+  st.e = d.e ? d.e.split(",").map(Number) : [];
+  st.a = d.a ? (() => { const p = d.a.split(":"); return [Number(p[0]), p[1], d.aEn || "", d.aEs || ""]; })() : null;
+  st.ymax = d.ymax ? Number(d.ymax) : null;
+  st.x = !!d.x;
+  eras.forEach(b => b.classList.toggle("on", b.dataset.era === d.era));
+  apply(false);
+}
+const steps = [...document.querySelectorAll(".step")];
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { steps.forEach(s => s.classList.toggle("on", s === e.target)); fromStep(e.target); } });
+}, { rootMargin: "-55% 0px -35% 0px" });
+steps.forEach(s => io.observe(s));
+
+eras.forEach(b => b.addEventListener("click", () => {
+  const t = document.getElementById(b.dataset.go);
+  if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+}));
+document.querySelectorAll(".met button").forEach(b => b.addEventListener("click", () => { st.m = b.dataset.m; st.ymax = null; st.a = null; apply(false); }));
+ser.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const id = b.dataset.s;
+  st.f = st.f.includes(id) ? st.f.filter(z => z !== id) : [...st.f, id];
+  if (!st.f.length) st.f = S.map(s => s.id);
+  st.a = null; st.ymax = null; apply(false);
+});
+
+function showTip(ev) {
+  if (!geo) return;
+  const r = svg.getBoundingClientRect(), px = ev.clientX - r.left;
+  const i = Math.round((px - geo.m.l) / geo.iw * 30);
+  if (i < 0 || i > 30) { hideTip(); return; }
+  hover = i; render(cur);
+  const yr = 1995 + i, evs = EV.filter(e => e[0] === yr).map(e => lang === "es" ? e[3] : e[2]);
+  let h = `<b>${yr}</b>`;
+  S.filter(s => st.f.includes(s.id)).forEach(s => h += `<div><span style="color:${col[s.id]};font-weight:600">${SHORT[lang][s.id]}</span><span>${fmt(val(s, i, st.m), st.m)}</span></div>`);
+  if (st.m === "v") h += `<div><span>${T[lang].all}</span><span>${fmt(TOT[i], "v")}</span></div>`;
+  if (evs.length) h += `<span class="e">${esc(evs.join("; "))}</span>`;
+  if (yr === 2003) h += `<span class="e">${T[lang].sw}</span>`;
+  tip.innerHTML = h; tip.style.display = "block";
+  const tw = tip.offsetWidth; let lx = geo.x(i) + 12;
+  if (lx + tw > r.width) lx = geo.x(i) - tw - 12;
+  tip.style.left = Math.max(0, lx) + "px"; tip.style.top = geo.m.t + 4 + "px";
+}
+function hideTip() { hover = null; tip.style.display = "none"; render(cur); }
+svg.addEventListener("pointermove", showTip);
+svg.addEventListener("pointerdown", showTip);
+svg.addEventListener("pointerleave", hideTip);
+
+// glossary pop-ups
+let openTerm = null;
+function closeGloss() { gloss.style.display = "none"; if (openTerm) openTerm.setAttribute("aria-expanded", "false"); openTerm = null; }
+document.addEventListener("click", e => {
+  const t = e.target.closest(".term");
+  if (!t) { if (!e.target.closest("#gloss")) closeGloss(); return; }
+  if (openTerm === t) { closeGloss(); return; }
+  const g = T[lang].gl[t.dataset.t]; if (!g) return;
+  gloss.innerHTML = `<b>${esc(g[0])}</b>${esc(g[1])}`;
+  gloss.style.display = "block";
+  const r = t.getBoundingClientRect(), gw = Math.min(320, window.innerWidth - 24);
+  gloss.style.width = gw + "px";
+  gloss.style.left = Math.max(12, Math.min(r.left, window.innerWidth - gw - 12)) + "px";
+  const below = r.bottom + 8, gh = gloss.offsetHeight;
+  gloss.style.top = (below + gh > window.innerHeight - 8 ? Math.max(8, r.top - gh - 8) : below) + "px";
+  if (openTerm) openTerm.setAttribute("aria-expanded", "false");
+  openTerm = t; t.setAttribute("aria-expanded", "true");
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeGloss(); });
+window.addEventListener("scroll", closeGloss, { passive: true });
+
+// language
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  try { localStorage.setItem("pr-lang", l); } catch (e) {}
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  drawSer(); closeGloss(); apply(true);
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+
+drawSer();
+const ro = new ResizeObserver(() => apply(true)); ro.observe(fig);
+setLang(lang);
+}
+</script>
+</body>
+</html>
