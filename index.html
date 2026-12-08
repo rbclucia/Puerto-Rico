@@ -73,7 +73,7 @@ a{color:var(--blue)}
 .nb td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* stage controls */
-.eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px}
+.eras{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:8px}
 .eras button{font:600 13px/1.2 "Libre Franklin",sans-serif;min-height:40px;padding:4px 6px;border:0;border-top:4px solid var(--rule);background:none;color:var(--mut);text-align:left;cursor:pointer}
 .eras button.on{border-top-color:var(--ink);color:var(--ink)}
 .eras button:focus-visible,.ctl button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -116,6 +116,45 @@ svg .lab{font-weight:800;font-size:13px}
 .foot h3{font-size:18px;color:var(--ink);margin-bottom:8px}
 .foot ul{margin:0;padding-left:18px}
 
+/* product profiles */
+.prof{background:var(--soft);border-top:1px solid var(--rule)}
+.pin{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.pin>h2{font-size:clamp(26px,3.4vw,38px);max-width:26ch}
+.pin>p{max-width:70ch;color:var(--mut);margin:12px 0 0}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 18px}
+.ptabs button{font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:6px 16px;border-radius:99px;border:2px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ptabs button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.ptabs button[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.ptabs button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.phead h3{font-size:clamp(22px,2.6vw,30px)}
+.phead p{margin:6px 0 0;color:var(--mut);font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin:16px 0 20px}
+.tile{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--mut)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column}
+.pcard h4{margin:0 0 2px;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.pcard .sn{font-size:13px;font-weight:600;color:var(--mut)}
+.pcard p{margin:8px 0 0;font-size:15px}
+.pcard .learn{margin-top:auto;padding-top:10px;font-size:14px;color:var(--mut);border-top:1px solid var(--rule)}
+.mfig{position:relative;height:190px;margin-top:10px}
+.mfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:4px}
+.key i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.ptab{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.ptab th{text-align:left;font-weight:600;color:var(--mut);border-bottom:1px solid var(--rule);padding:4px 8px 4px 0;white-space:nowrap}
+.ptab td{border-bottom:1px solid var(--rule);padding:5px 8px 5px 0}
+.ptab th.n,.ptab td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptab tr.pr td{font-weight:800;background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.ptab tr.yes td:first-child::before{content:"● ";color:var(--teal)}
+.tiers{display:grid;gap:8px;margin-top:8px}
+.tiers div{font-size:15px}
+.tiers .tag{margin-bottom:2px}
+.q{margin-top:10px!important;padding:10px 12px;background:var(--soft);border-radius:8px;font-weight:600}
+@media(max-width:899px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ptab{font-size:13px}.ptab th,.ptab td{padding-right:5px}.eras{grid-template-columns:repeat(5,minmax(0,1fr))}.eras button{font-size:11px;padding:4px 3px}}
+
 </style>
 </head>
 <body>
@@ -140,6 +179,7 @@ svg .lab{font-weight:800;font-size:13px}
       <button data-go="s-ab1" data-era="1"><span class="en">1996–2010 Phase-out</span><span class="es">1996–2010 Eliminación</span></button>
       <button data-go="s-act154" data-era="2"><span class="en">2011–2025 Shocks</span><span class="es">2011–2025 Sacudidas</span></button>
       <button data-go="s-next" data-era="3"><span class="en">What next</span><span class="es">Qué sigue</span></button>
+      <button data-go="profiles" data-era="4"><span class="en">One product</span><span class="es">Un producto</span></button>
     </nav>
     <div class="ctl met" role="group" aria-label="Measure">
       <button data-m="v" aria-pressed="true"><span class="en">Export value</span><span class="es">Valor exportado</span></button>
@@ -393,12 +433,24 @@ svg .lab{font-weight:800;font-size:13px}
 
     <section class="step" data-era="3" data-m="v" data-f="all" data-x="1"><div class="c">
       <div class="en"><h2>Explore it yourself</h2>
-      <p>Switch the measure, turn products on and off, and hover or tap the chart to read each year and its events. On wide screens every event line is labelled.</p></div>
+      <p>Switch the measure, turn products on and off, and hover or tap the chart to read each year and its events. On wide screens every event line is labelled.</p>
+      <p>Below the story, <a href="#profiles">follow one product</a> through six questions.</p></div>
       <div class="es"><h2>Explóralo tú</h2>
-      <p>Cambia la medida, activa o quita productos y pasa el cursor o toca la gráfica para ver cada año y sus eventos. En pantallas anchas cada evento tiene su nombre.</p></div>
+      <p>Cambia la medida, activa o quita productos y pasa el cursor o toca la gráfica para ver cada año y sus eventos. En pantallas anchas cada evento tiene su nombre.</p>
+      <p>Debajo de la historia puedes <a href="#profiles">seguir un producto</a> por las seis preguntas.</p></div>
     </div></section>
   </div>
 </main>
+
+<section class="prof" id="profiles" aria-labelledby="ph">
+  <div class="pin">
+    <h2 id="ph"><span class="en">Follow one product through six questions</span><span class="es">Sigue un producto en seis preguntas</span></h2>
+    <p class="en">The story above moves through time. Here each product goes through the same six steps: export pattern, complexity, specialization, global comparison, neighbours and interpretation.</p>
+    <p class="es">La historia de arriba avanza en el tiempo. Aquí cada producto pasa por los mismos seis pasos: patrón de exportación, complejidad, especialización, comparación global, vecinos e interpretación.</p>
+    <div class="ptabs" id="ptabs" role="tablist" aria-label="Product"></div>
+    <div id="pbody" role="tabpanel"></div>
+  </div>
+</section>
 
 <div class="gloss" id="gloss" role="dialog" aria-live="polite"></div>
 
@@ -427,7 +479,7 @@ svg .lab{font-weight:800;font-size:13px}
 </footer>
 
 <script>
-window.PR_DATA={"years": [1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "total_bn": [23.35, 22.18, 27.66, 31.22, 37.47, 42.87, 46.47, 50.27, 55.46, 54.64, 56.48, 58.84, 61.97, 63.22, 58.96, 64.68, 55.71, 57.93, 60.92, 66.16, 70.29, 71.72, 63.85, 62.25, 64.08, 59.3, 57.38, 60.18, 64.68, 58.04, 62.5], "products": [{"id": "pharma", "hs": "3004+2937", "name_en": "Packaged medicines + hormones", "name_es": "Medicamentos envasados + hormonas", "value_bn": [6.079, 6.062, 9.646, 12.297, 15.157, 18.871, 22.006, 25.13, 29.695, 31.18, 31.068, 30.741, 34.785, 34.517, 31.604, 35.87, 32.699, 30.407, 23.035, 22.418, 23.94, 20.151, 18.205, 19.104, 20.654, 17.275, 17.064, 16.49, 19.133, 15.6, 14.12], "rca": [30.01, 29.71, 35.75, 33.73, 31.51, 37.78, 29.86, 26.4, 27.49, 28.85, 28.76, 27.5, 29.43, 29.63, 22.13, 29.01, 34.44, 30.79, 22.22, 19, 17.48, 13.76, 14.92, 16.58, 15.97, 12.68, 15.51, 14.7, 14.69, 12.72, null], "pci_pct": [73.2, 69.1, 76.1, 77.6, 76.8, 77, 78.6, 80.8, 79.6, 81.9, 82.4, 82.3, 81.7, 82.5, 81.1, 79.9, 79.1, 79.8, 78.9, 78.3, 78.3, 75.1, 78.2, 78.6, 76.1, 75.1, 77.6, 80.4, 80.4, 78.7, null], "us_share_pct": [97, 97.2, 97.5, 95.8, 92.5, 93.2, 89.7, 92.4, 90, 86.4, 88.7, 86.7, 85.7, 82.1, 74.6, 77.6, 75, 72.2, 65.3, 60.9, 61.9, 57.1, 59.4, 58, 51.1, 59.6, 52.4, 46.6, 48.7, 48.5, null]}, {"id": "vaccines", "hs": "3002", "name_en": "Serums and vaccines", "name_es": "Sueros y vacunas", "value_bn": [0.077, 0.063, 0.032, 0.032, 0.027, 0.031, 0.129, 0.313, 0.031, 0.027, 0.006, 0.273, 2.183, 3.606, 7.183, 6.511, 2.825, 7.617, 15.812, 20.709, 22.965, 30.246, 27.424, 25.604, 26.924, 28.631, 26.215, 28.87, 30.172, 27.195, 27.29], "rca": [2.41, 1.98, 0.824, 0.695, 0.456, 0.482, 1.44, 2.78, 0.213, 0.183, 0.036, 1.59, 9.99, 15.15, 20.81, 18.72, 10.43, 25.69, 47.94, 52.19, 47.55, 53.18, 48.96, 44.8, 39.83, 37.1, 28.91, 35.16, 33.1, 30.31, null], "pci_pct": [46.4, 48.3, 56, 63.2, 68.3, 51.5, 63.6, 62.3, 61.9, 67.2, 69.6, 81.3, 76.9, 81, 89.4, 82.5, 84.1, 88.4, 87.1, 87.5, 81, 85.4, 89.5, 81.7, 83.8, 90.3, 88.6, 92.3, 93.8, 94.8, null], "us_share_pct": [99.7, 96.5, 99.5, 99.7, 96.4, 99.6, 73.3, 96.6, 51.6, 7.5, 75.2, 4.4, 2.7, 16.2, 38.1, 47.9, 95.1, 94.5, 93.1, 90.8, 92.3, 93.3, 94.7, 93.5, 90.5, 90.4, 89.2, 85.5, 82.5, 73.2, null]}, {"id": "meddev", "hs": "9018+9021", "name_en": "Medical instruments + orthopedic appliances", "name_es": "Instrumentos médicos + aparatos ortopédicos", "value_bn": [1.327, 1.301, 1.643, 2.069, 1.794, 1.779, 1.825, 1.806, 3.621, 4.556, 7.217, 7.473, 5.543, 4.286, 4.641, 4.654, 4.628, 4.704, 5.068, 7.179, 7.661, 7.096, 6.554, 7.707, 7.394, 5.65, 5.15, 5.538, 6.218, 6.383, 6.3], "rca": [10.7, 10.32, 10.24, 10.5, 7.09, 6.72, 5.48, 4.68, 7.99, 10.57, 16.72, 17.07, 12.38, 9.14, 8.39, 8.46, 10.7, 10.2, 10.09, 12.58, 11.35, 9.71, 10.48, 12.67, 10.97, 8.76, 8.88, 9.82, 8.84, 9.61, null], "pci_pct": [82.3, 78, 74.6, 77.6, 81, 79.1, 80.8, 79.9, 76.7, 77.2, 75.5, 76.5, 77.6, 77.9, 74.2, 70.5, 74.9, 75.9, 73, 73.9, 72.4, 70.2, 73.3, 72.2, 69.4, 70.8, 72.2, 73, 78.5, 76.2, null], "us_share_pct": [80.4, 77.9, 83.3, 86.7, 85.9, 87.8, 89.5, 87.4, 92.2, 90.9, 93, 91.9, 87.4, 79.4, 77.5, 74.4, 76.7, 74.7, 76.1, 84.2, 83.7, 84.7, 85, 89.5, 92.8, 89.2, 90.7, 90.2, 90, 89.2, null]}, {"id": "antibio", "hs": "2941", "name_en": "Antibiotics", "name_es": "Antibióticos", "value_bn": [0.3563, 0.284, 0.6554, 1.2443, 3.1292, 4.8595, 6.0852, 5.91, 4.5604, 1.2919, 0.6793, 0.6501, 1.0662, 1.1373, 0.527, 0.3854, 0.4122, 0.4659, 0.3733, 0.2447, 0.2609, 0.0945, 0.1335, 0.1777, 0.1526, 0.0118, 0.0322, 0.0621, 0.1294, 0.218, 0.2285], "rca": [11.46, 9.42, 19.27, 30.66, 59.78, 86.88, 101.64, 87.61, 65.14, 22.97, 11.68, 11.82, 20.16, 21.53, 8.73, 7.01, 8.55, 12.38, 9.31, 6.4, 5.8, 1.95, 3.4, 4.79, 3.91, 0.325, 1.28, 2.47, 4.3, 8.26, null], "pci_pct": [68.1, 79.1, 68.9, 75, 77.1, 86.7, 88.6, 92.6, 89, 87.1, 82.1, 85.5, 91, 94.8, 96.5, 93.7, 93.6, 94.1, 95, 94.2, 93.3, 95.4, 94.5, 94.1, 95.4, 95.7, 93.8, 92.2, 93.4, 96.1, null], "us_share_pct": [68.7, 75.2, 77, 78.8, 89, 91.5, 87.6, 89.2, 88.4, 62.9, 23.3, 27, 34.2, 29.7, 41.6, 8.7, 4.2, 20.1, 0.6, 2.2, 1, 0.6, 1, 0.6, 0.4, 2.2, 0.2, 0, 0, 0, null]}, {"id": "sulfa", "hs": "2935", "name_en": "Sulfonamides", "name_es": "Sulfonamidas", "value_bn": [0.0039, 0.001, 0.0017, 0.0036, 0.054, 0.1736, 0.088, 0.3213, 0.1412, 0.0919, 0.1414, 0.1199, 0.2074, 0.2972, 0.2373, 0.2675, 0.3536, 0.6019, 0.6619, 0.3779, 0.3349, 0.3055, 0.2046, 0.2518, 0.5864, 0.1655, 0.0648, 0.2216, 0.1645, 0.0966, 0.1434], "rca": [0.835, 0.172, 0.224, 0.469, 5.46, 15.67, 6.17, 21.15, 8.61, 3.94, 6.68, 7.76, 11.24, 18.31, 9.31, 15.93, 19.93, 24.93, 26.44, 15.64, 9.13, 6.61, 6.63, 8.1, 16.71, 5.24, 2.56, 10.24, 7.58, 4.88, null], "pci_pct": [89.9, 98.6, 94.1, 95.5, 97.3, 98, 99.4, 97.5, 96.5, 99.7, 98.9, 96.6, 99, 99.1, 99, 98.5, 99.1, 99.1, 99.4, 97.8, 98.7, 98.7, 99.3, 98.6, 98.4, 94.8, 96.8, 95, 98.6, 98.6, null], "us_share_pct": [19.1, 35.2, 24.4, 36.5, 64.9, 65.2, 81.5, 57.3, 55.3, 6.2, 1.8, 7.4, 54.5, 43.4, 64, 43.3, 36.1, 25.6, 31.8, 28.9, 24, 29.3, 35.8, 24, 12.9, 25.8, 58.9, 14.8, 1.4, 0.3, null]}], "notes": "Values in current US$ billions, all destinations incl. U.S. mainland. 1995-2002 U.S. Census files, 2003+ IEPR; world data, PCI and RCA from the Atlas of Economic Complexity. 2025: values only. Groups add values; their RCA is the group's, their PCI percentile is value-weighted."};
+window.PR_DATA={"years": [1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "total_bn": [23.35, 22.18, 27.66, 31.22, 37.47, 42.87, 46.47, 50.27, 55.46, 54.64, 56.48, 58.84, 61.97, 63.22, 58.96, 64.68, 55.71, 57.93, 60.92, 66.16, 70.29, 71.72, 63.85, 62.25, 64.08, 59.3, 57.38, 60.18, 64.68, 58.04, 62.5], "products": [{"id": "pharma", "hs": "3004+2937", "name_en": "Packaged medicines + hormones", "name_es": "Medicamentos envasados + hormonas", "value_bn": [6.079, 6.062, 9.646, 12.297, 15.157, 18.871, 22.006, 25.13, 29.695, 31.18, 31.068, 30.741, 34.785, 34.517, 31.604, 35.87, 32.699, 30.407, 23.035, 22.418, 23.94, 20.151, 18.205, 19.104, 20.654, 17.275, 17.064, 16.49, 19.133, 15.6, 14.12], "rca": [30.01, 29.71, 35.75, 33.73, 31.51, 37.78, 29.86, 26.4, 27.49, 28.85, 28.76, 27.5, 29.43, 29.63, 22.13, 29.01, 34.44, 30.79, 22.22, 19, 17.48, 13.76, 14.92, 16.58, 15.97, 12.68, 15.51, 14.7, 14.69, 12.72, null], "pci_pct": [73.2, 69.1, 76.1, 77.6, 76.8, 77, 78.6, 80.8, 79.6, 81.9, 82.4, 82.3, 81.7, 82.5, 81.1, 79.9, 79.1, 79.8, 78.9, 78.3, 78.3, 75.1, 78.2, 78.6, 76.1, 75.1, 77.6, 80.4, 80.4, 78.7, null], "us_share_pct": [97, 97.2, 97.5, 95.8, 92.5, 93.2, 89.7, 92.4, 90, 86.4, 88.7, 86.7, 85.7, 82.1, 74.6, 77.6, 75, 72.2, 65.3, 60.9, 61.9, 57.1, 59.4, 58, 51.1, 59.6, 52.4, 46.6, 48.7, 48.5, null]}, {"id": "vaccines", "hs": "3002", "name_en": "Serums and vaccines", "name_es": "Sueros y vacunas", "value_bn": [0.077, 0.063, 0.032, 0.032, 0.027, 0.031, 0.129, 0.313, 0.031, 0.027, 0.006, 0.273, 2.183, 3.606, 7.183, 6.511, 2.825, 7.617, 15.812, 20.709, 22.965, 30.246, 27.424, 25.604, 26.924, 28.631, 26.215, 28.87, 30.172, 27.195, 27.29], "rca": [2.41, 1.98, 0.824, 0.695, 0.456, 0.482, 1.44, 2.78, 0.213, 0.183, 0.036, 1.59, 9.99, 15.15, 20.81, 18.72, 10.43, 25.69, 47.94, 52.19, 47.55, 53.18, 48.96, 44.8, 39.83, 37.1, 28.91, 35.16, 33.1, 30.31, null], "pci_pct": [46.4, 48.3, 56, 63.2, 68.3, 51.5, 63.6, 62.3, 61.9, 67.2, 69.6, 81.3, 76.9, 81, 89.4, 82.5, 84.1, 88.4, 87.1, 87.5, 81, 85.4, 89.5, 81.7, 83.8, 90.3, 88.6, 92.3, 93.8, 94.8, null], "us_share_pct": [99.7, 96.5, 99.5, 99.7, 96.4, 99.6, 73.3, 96.6, 51.6, 7.5, 75.2, 4.4, 2.7, 16.2, 38.1, 47.9, 95.1, 94.5, 93.1, 90.8, 92.3, 93.3, 94.7, 93.5, 90.5, 90.4, 89.2, 85.5, 82.5, 73.2, null]}, {"id": "meddev", "hs": "9018+9021", "name_en": "Medical instruments + orthopedic appliances", "name_es": "Instrumentos médicos + aparatos ortopédicos", "value_bn": [1.327, 1.301, 1.643, 2.069, 1.794, 1.779, 1.825, 1.806, 3.621, 4.556, 7.217, 7.473, 5.543, 4.286, 4.641, 4.654, 4.628, 4.704, 5.068, 7.179, 7.661, 7.096, 6.554, 7.707, 7.394, 5.65, 5.15, 5.538, 6.218, 6.383, 6.3], "rca": [10.7, 10.32, 10.24, 10.5, 7.09, 6.72, 5.48, 4.68, 7.99, 10.57, 16.72, 17.07, 12.38, 9.14, 8.39, 8.46, 10.7, 10.2, 10.09, 12.58, 11.35, 9.71, 10.48, 12.67, 10.97, 8.76, 8.88, 9.82, 8.84, 9.61, null], "pci_pct": [82.3, 78, 74.6, 77.6, 81, 79.1, 80.8, 79.9, 76.7, 77.2, 75.5, 76.5, 77.6, 77.9, 74.2, 70.5, 74.9, 75.9, 73, 73.9, 72.4, 70.2, 73.3, 72.2, 69.4, 70.8, 72.2, 73, 78.5, 76.2, null], "us_share_pct": [80.4, 77.9, 83.3, 86.7, 85.9, 87.8, 89.5, 87.4, 92.2, 90.9, 93, 91.9, 87.4, 79.4, 77.5, 74.4, 76.7, 74.7, 76.1, 84.2, 83.7, 84.7, 85, 89.5, 92.8, 89.2, 90.7, 90.2, 90, 89.2, null]}, {"id": "antibio", "hs": "2941", "name_en": "Antibiotics", "name_es": "Antibióticos", "value_bn": [0.3563, 0.284, 0.6554, 1.2443, 3.1292, 4.8595, 6.0852, 5.91, 4.5604, 1.2919, 0.6793, 0.6501, 1.0662, 1.1373, 0.527, 0.3854, 0.4122, 0.4659, 0.3733, 0.2447, 0.2609, 0.0945, 0.1335, 0.1777, 0.1526, 0.0118, 0.0322, 0.0621, 0.1294, 0.218, 0.2285], "rca": [11.46, 9.42, 19.27, 30.66, 59.78, 86.88, 101.64, 87.61, 65.14, 22.97, 11.68, 11.82, 20.16, 21.53, 8.73, 7.01, 8.55, 12.38, 9.31, 6.4, 5.8, 1.95, 3.4, 4.79, 3.91, 0.325, 1.28, 2.47, 4.3, 8.26, null], "pci_pct": [68.1, 79.1, 68.9, 75, 77.1, 86.7, 88.6, 92.6, 89, 87.1, 82.1, 85.5, 91, 94.8, 96.5, 93.7, 93.6, 94.1, 95, 94.2, 93.3, 95.4, 94.5, 94.1, 95.4, 95.7, 93.8, 92.2, 93.4, 96.1, null], "us_share_pct": [68.7, 75.2, 77, 78.8, 89, 91.5, 87.6, 89.2, 88.4, 62.9, 23.3, 27, 34.2, 29.7, 41.6, 8.7, 4.2, 20.1, 0.6, 2.2, 1, 0.6, 1, 0.6, 0.4, 2.2, 0.2, 0, 0, 0, null]}, {"id": "sulfa", "hs": "2935", "name_en": "Sulfonamides", "name_es": "Sulfonamidas", "value_bn": [0.0039, 0.001, 0.0017, 0.0036, 0.054, 0.1736, 0.088, 0.3213, 0.1412, 0.0919, 0.1414, 0.1199, 0.2074, 0.2972, 0.2373, 0.2675, 0.3536, 0.6019, 0.6619, 0.3779, 0.3349, 0.3055, 0.2046, 0.2518, 0.5864, 0.1655, 0.0648, 0.2216, 0.1645, 0.0966, 0.1434], "rca": [0.835, 0.172, 0.224, 0.469, 5.46, 15.67, 6.17, 21.15, 8.61, 3.94, 6.68, 7.76, 11.24, 18.31, 9.31, 15.93, 19.93, 24.93, 26.44, 15.64, 9.13, 6.61, 6.63, 8.1, 16.71, 5.24, 2.56, 10.24, 7.58, 4.88, null], "pci_pct": [89.9, 98.6, 94.1, 95.5, 97.3, 98, 99.4, 97.5, 96.5, 99.7, 98.9, 96.6, 99, 99.1, 99, 98.5, 99.1, 99.1, 99.4, 97.8, 98.7, 98.7, 99.3, 98.6, 98.4, 94.8, 96.8, 95, 98.6, 98.6, null], "us_share_pct": [19.1, 35.2, 24.4, 36.5, 64.9, 65.2, 81.5, 57.3, 55.3, 6.2, 1.8, 7.4, 54.5, 43.4, 64, 43.3, 36.1, 25.6, 31.8, 28.9, 24, 29.3, 35.8, 24, 12.9, 25.8, 58.9, 14.8, 1.4, 0.3, null]}], "notes": "Values in current US$ billions, all destinations incl. U.S. mainland. 1995-2002 U.S. Census files, 2003+ IEPR; world data, PCI and RCA from the Atlas of Economic Complexity. 2025: values only. Groups add values; their RCA is the group's, their PCI percentile is value-weighted.", "profiles": {"pharma": {"peak": {"y": 2010, "t": 35870.399, "rt": 29.011, "pci": 0.497, "pct": 79.9}, "last": {"y": 2024, "t": 15600.231, "rt": 12.723, "pci": 0.584, "pct": 78.7}, "v2025": 14116.13, "destLast": [["Spain", 3628.03, 45], ["Japan", 860.02, 11], ["Belgium", 829.49, 10], ["Italy", 716.84, 9], ["Netherlands", 465.03, 6]], "nc": {"1995": 82, "2005": 87, "2015": 80, "2024": 63}, "pci": [0.3, 0.264, 0.354, 0.372, 0.366, 0.315, 0.402, 0.492, 0.466, 0.529, 0.578, 0.58, 0.564, 0.615, 0.527, 0.497, 0.47, 0.536, 0.54, 0.523, 0.561, 0.444, 0.592, 0.571, 0.538, 0.451, 0.538, 0.587, 0.613, 0.584], "ranks": [[1, 12.84], [3, 11.73], [1, 16.04], [1, 17.26], [1, 18.34], [1, 21.33], [1, 19.54], [1, 18.07], [1, 17.84], [1, 15.55], [1, 14.4], [2, 12.69], [2, 12.34], [2, 11.25], [2, 10.27], [2, 12.27], [2, 10.43], [2, 9.67], [5, 7.38], [5, 6.84], [4, 7.59], [7, 6.35], [6, 5.63], [7, 5.54], [7, 5.63], [9, 4.48], [9, 4.24], [9, 3.83], [8, 4.36], [11, 3.4]], "top": [["Germany", 61954.3, 13.5, 1.88], ["Switzerland", 43989.5, 9.6, 6.43], ["United States", 40724.5, 8.9, 0.98], ["Ireland", 40484.3, 8.8, 7.91], ["Italy", 38737.8, 8.4, 2.74], ["Belgium", 25799.1, 5.6, 3.37], ["France", 25426.7, 5.5, 1.9], ["Slovenia", 22777, 5, 15.94]], "spec": [["Slovenia", 15.9, 22777], ["Ireland", 7.9, 40484.3], ["Switzerland", 6.4, 43989.5], ["Malta", 4.4, 482.5], ["Belgium", 3.4, 25799.1]], "pr2024": [15600.2, 3.4], "nb": [["3003", "Medicaments, not packaged", 0.62, 2.25, 74.6], ["3808", "Insecticides, rodenticides, fungicides", 0.58, 3.04, 376.6], ["4905", "Maps", 0.58, null, null], ["4911", "Other printed matter", 0.56, 0.17, 4.7], ["0209", "Pig and poultry fat", 0.54, null, null], ["8442", "Machinery for printing components", 0.54, 0.04, 0.1], ["3215", "Ink", 0.54, 0.02, 0.5], ["3002", "Serums and vaccines", 0.54, 35.16, 28869.6], ["8434", "Dairy machinery", 0.54, null, null], ["3006", "Pharmaceutical goods", 0.54, 16.42, 680.3]], "density": 5.2, "nrca": 4, "dpct": 98}, "vaccines": {"peak": {"y": 2016, "t": 30246.258, "rt": 53.183, "pci": 0.971, "pct": 85.4}, "last": {"y": 2024, "t": 27194.581, "rt": 30.306, "pci": 1.277, "pct": 94.8}, "v2025": 27285.47, "destLast": [["Netherlands", 2991.4, 41], ["Italy", 1331.82, 18], ["Japan", 1052.37, 14], ["Mexico", 400.34, 5], ["Ireland", 274.36, 4]], "nc": {"1995": 11, "2005": 8, "2015": 40, "2024": 45}, "pci": [0.082, 0.123, 0.305, 0.477, 0.595, 0.201, 0.51, 0.458, 0.464, 0.585, 0.644, 0.875, 0.804, 0.895, 1.122, 0.92, 0.991, 1.089, 1.046, 1.038, 0.898, 0.971, 1.084, 0.896, 0.958, 1.107, 1.041, 1.176, 1.307, 1.277], "ranks": [[12, 1.17], [14, 0.88], [17, 0.44], [18, 0.43], [19, 0.32], [19, 0.34], [13, 1.16], [12, 2.27], [24, 0.17], [27, 0.12], [44, 0.02], [14, 0.84], [7, 4.56], [5, 6.08], [4, 9.72], [4, 8.28], [8, 3.4], [4, 8.2], [3, 14.66], [3, 16.78], [1, 18.27], [1, 20.77], [1, 16.37], [4, 13.67], [4, 12.96], [4, 12.06], [7, 7.62], [6, 8.71], [5, 9.31], [5, 7.73]], "top": [["United States", 55410.4, 15.8, 1.83], ["Switzerland", 53909.5, 15.3, 10.73], ["Ireland", 48465.2, 13.8, 12.91], ["Germany", 47083.1, 13.4, 1.95], ["Belgium", 27061.9, 7.7, 4.81], ["Italy", 13430.2, 3.8, 1.29], ["Austria", 12142.3, 3.5, 4], ["France", 8952.7, 2.5, 0.91]], "spec": [["Ireland", 12.9, 48465.2], ["Switzerland", 10.7, 53909.5], ["Belgium", 4.8, 27061.9], ["Austria", 4, 12142.3], ["Germany", 1.9, 47083.1]], "pr2024": [27194.6, 7.73], "nb": [["3006", "Pharmaceutical goods", 0.58, 16.42, 680.3], ["3821", "Prepared culture media for micro-organisms", 0.57, 1.94, 17.6], ["7222", "Bars and rods of stainless steel", 0.56, 0.02, 0.4], ["8604", "Railway service vehicles", 0.54, null, null], ["2937", "Hormones", 0.54, 30.41, 1453.5], ["7505", "Nickel bars, wire etc.", 0.54, null, null], ["7507", "Nickel tubes and pipes", 0.54, null, null], ["3403", "Lubricants", 0.5, 0.01, 0.2], ["8422", "Dish washing machines", 0.5, 0.01, 0.9], ["3908", "Polyamides", 0.5, 0.06, 2.5]], "density": 5.1, "nrca": 3, "dpct": 98}, "meddev": {"peak": {"y": 2018, "t": 7706.505, "rt": 12.666, "pci": 0.705, "pct": 72.2}, "last": {"y": 2024, "t": 6382.742, "rt": 9.614, "pci": 0.781, "pct": 76.2}, "v2025": 6303.08, "destLast": [["Belgium", 230.45, 33], ["Netherlands", 152.95, 22], ["Ireland", 104.67, 15], ["Dominican Republic", 100.74, 15], ["France", 23.21, 3]], "nc": {"1995": 69, "2005": 80, "2015": 90, "2024": 65}, "pci": [0.766, 0.651, 0.411, 0.591, 0.746, 0.644, 0.791, 0.777, 0.73, 0.784, 0.778, 0.855, 0.876, 0.824, 0.72, 0.678, 0.774, 0.771, 0.72, 0.781, 0.738, 0.675, 0.744, 0.705, 0.649, 0.689, 0.717, 0.743, 0.831, 0.781], "ranks": [[5, 4.99], [7, 4.41], [5, 5.19], [4, 6.1], [6, 4.81], [7, 4.6], [7, 4.27], [10, 3.76], [6, 5.94], [5, 6.32], [3, 8.91], [3, 8.28], [6, 5.59], [10, 3.76], [8, 4.16], [8, 3.92], [9, 3.49], [9, 3.43], [9, 3.49], [6, 4.63], [7, 5.07], [7, 4.57], [8, 4.02], [8, 4.28], [8, 3.94], [9, 3.14], [11, 2.47], [11, 2.59], [10, 2.67], [10, 2.59]], "top": [["United States", 48396.1, 19.6, 2.17], ["Netherlands", 24000.2, 9.7, 3.58], ["Germany", 23400, 9.5, 1.32], ["Mexico", 17313.5, 7, 2.48], ["Ireland", 15795.2, 6.4, 5.74], ["China", 13748.6, 5.6, 0.35], ["Switzerland", 10510.8, 4.3, 2.85], ["Costa Rica", 8417.8, 3.4, 33.5]], "spec": [["Costa Rica", 33.5, 8417.8], ["Dominican Republic", 14, 1998.9], ["Ireland", 5.7, 15795.2], ["Iceland", 5.6, 433.4], ["Israel", 4.1, 2728.2]], "pr2024": [6382.7, 2.59], "nb": [["9027", "Instruments for physical or chemical analysis", 0.5, 0.29, 39.1], ["3821", "Prepared culture media for micro-organisms", 0.5, 1.94, 17.6], ["3926", "Other articles of plastic", 0.5, 1.04, 276], ["9026", "Instruments for measuring liquids or gases", 0.5, 0.57, 37.5], ["3006", "Pharmaceutical goods", 0.48, 16.42, 680.3], ["3507", "Enzymes", 0.48, null, null], ["8481", "Valves and taps", 0.48, 0.03, 7.9], ["9019", "Therapy appliances", 0.44, 0.01, 0.4], ["3502", "Albumins", 0.44, null, null], ["2937", "Hormones", 0.44, 30.41, 1453.5]], "density": 5.4, "nrca": 4, "dpct": 99}, "antibio": {"peak": {"y": 2001, "t": 6085.202, "rt": 101.641, "pci": 1.089, "pct": 88.6}, "last": {"y": 2024, "t": 218.012, "rt": 8.263, "pci": 1.356, "pct": 96.1}, "v2025": 228.5, "destLast": null, "nc": {"1995": 42, "2005": 38, "2015": 10, "2024": 8}, "pci": [0.585, 0.838, 0.623, 0.734, 0.806, 1.044, 1.089, 1.239, 1.094, 1.048, 0.886, 0.967, 1.133, 1.282, 1.423, 1.279, 1.301, 1.305, 1.384, 1.29, 1.295, 1.383, 1.325, 1.295, 1.371, 1.377, 1.261, 1.174, 1.27, 1.356], "ranks": [[6, 5.32], [10, 4.05], [3, 9.34], [1, 15.94], [1, 29.88], [1, 38.4], [1, 45.25], [1, 42.27], [1, 33.98], [1, 12.79], [7, 6.39], [6, 5.88], [4, 8.8], [5, 8.43], [9, 4.32], [9, 3.27], [11, 2.81], [8, 4.13], [9, 3.23], [10, 2.41], [10, 2.65], [19, 0.95], [14, 1.34], [12, 1.67], [14, 1.44], [33, 0.12], [23, 0.36], [18, 0.66], [10, 1.31], [8, 2.23]], "top": [["China", 4031.9, 41.3, 2.56], ["India", 1028.3, 10.5, 5.03], ["Italy", 818.9, 8.4, 2.69], ["United States", 717.8, 7.4, 0.81], ["Switzerland", 703.8, 7.2, 4.78], ["Spain", 452.5, 4.6, 2.53], ["Belgium", 231, 2.4, 1.4], ["Denmark", 181.2, 1.9, 3.54]], "spec": [["Macao", 28.3, 23.2], ["India", 5, 1028.3], ["Switzerland", 4.8, 703.8], ["Denmark", 3.5, 181.2], ["Italy", 2.7, 818.9]], "pr2024": [218, 2.23], "nb": [["3003", "Medicaments, not packaged", 0.5, 2.25, 74.6], ["5106", "Yarn of carded wool", 0.47, null, null], ["2918", "Carboxylic acids with oxygen function", 0.47, 0.01, 0.2], ["5309", "Woven fabrics of flax", 0.47, null, null], ["5408", "Woven fabrics of filament yarn", 0.47, null, null], ["5510", "Yarn of artificial staple fibers", 0.47, null, null], ["3004", "Medicaments, packaged", 0.46, 14, 15036.5], ["4010", "Conveyor belts of rubber", 0.44, null, null], ["8476", "Vending machines", 0.43, null, null], ["8481", "Valves and taps", 0.42, 0.03, 7.9]], "density": 4.8, "nrca": 2, "dpct": 91}, "sulfa": {"peak": {"y": 2013, "t": 661.932, "rt": 26.437, "pci": 1.872, "pct": 99.4}, "last": {"y": 2024, "t": 96.611, "rt": 4.882, "pci": 1.61, "pct": 98.6}, "v2025": 143.36, "destLast": null, "nc": {"1995": 7, "2005": 11, "2015": 7, "2024": 6}, "pci": [1.106, 1.598, 1.284, 1.299, 1.478, 1.602, 1.767, 1.571, 1.442, 1.851, 1.643, 1.422, 1.757, 1.73, 1.903, 1.742, 1.898, 1.843, 1.872, 1.633, 1.808, 1.812, 1.776, 1.803, 1.719, 1.335, 1.451, 1.314, 1.69, 1.61], "ranks": [[25, 0.41], [30, 0.08], [27, 0.12], [22, 0.29], [10, 3.75], [4, 10.11], [9, 4.78], [2, 15.02], [5, 6.37], [10, 2.45], [9, 3.76], [10, 3.94], [7, 5.1], [5, 7.26], [5, 4.59], [5, 7.13], [5, 6.31], [4, 7.98], [3, 8.65], [5, 5.69], [5, 4.12], [6, 3.16], [8, 2.58], [10, 2.78], [7, 5.88], [11, 1.9], [14, 0.72], [9, 2.7], [10, 2.3], [11, 1.33]], "top": [["Ireland", 2396.5, 33, 28.96], ["Switzerland", 2210.1, 30.5, 19.95], ["China", 631.8, 8.7, 0.53], ["India", 308.2, 4.2, 2], ["Belgium", 295.8, 4.1, 2.39], ["France", 206.9, 2.9, 0.95], ["United States", 201.6, 2.8, 0.3], ["Singapore", 143.1, 2, 1.19]], "spec": [["Ireland", 29, 2396.5], ["Switzerland", 19.9, 2210.1], ["Belgium", 2.4, 295.8], ["India", 2, 308.2], ["Slovenia", 1.8, 41.8]], "pr2024": [96.6, 1.33], "nb": [["2934", "Nucleic acids and their salts", 0.56, 0.29, 22.7], ["2930", "Organo-sulfur compounds", 0.46, 0.05, 1.3], ["2933", "Heterocyclic compounds (nitrogen)", 0.45, 1.15, 275.1], ["2924", "Carboxyamide-function compounds", 0.44, 0.03, 0.8], ["2922", "Oxygen-function amino-compounds", 0.43, 1.11, 50.6], ["3002", "Serums and vaccines", 0.38, 35.16, 28869.6], ["2920", "Esters of inorganic acids", 0.38, null, null], ["3914", "Ion-exchangers based on polymers", 0.36, 0.04, 0.3], ["2918", "Carboxylic acids with oxygen function", 0.36, 0.01, 0.2], ["2941", "Antibiotics", 0.35, 2.47, 62.1]], "density": 5.7, "nrca": 4, "dpct": 100}}, "profiles_notes": "Profiles from the team brief data (global.json, neighbours.json, stories.json). ranks: [world rank, share of world exports %] per year 1995-2024. top: [country, exports $M 2024, share %, RCA]. spec: [country, RCA, exports $M] among exporters of at least $10M. nb: [HS4, name, proximity 2022, Puerto Rico RCA 2022, Puerto Rico exports 2022 $M]. density: relatedness %, dpct: percentile among all products. pci: raw PCI 1995-2024. Destination countries withheld for antibiotics and sulfonamides."};
 </script>
 <script>
 // The pharma engine: scroll-driven chart. Data comes from data/series.js (window.PR_DATA).
@@ -527,7 +579,7 @@ function drawSer() {
 
 function frame() {
   const W = svg.clientWidth, H = svg.clientHeight, narrow = W < 560;
-  const m = { l: narrow ? 36 : 46, r: narrow ? 10 : 118, t: 50, b: 26 };
+  const m = { l: narrow ? 44 : 56, r: narrow ? 10 : 118, t: 50, b: 26 };
   const iw = W - m.l - m.r, ih = H - m.t - m.b;
   const x = i => m.l + i / 30 * iw;
   let y;
@@ -722,12 +774,293 @@ function setLang(l) {
   try { localStorage.setItem("pr-lang", l); } catch (e) {}
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
   drawSer(); closeGloss(); apply(true);
+  document.dispatchEvent(new Event("prlang"));
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
 
 drawSer();
 const ro = new ResizeObserver(() => apply(true)); ro.observe(fig);
 setLang(lang);
+}
+
+// ---------- Follow one product: the six-step profiles ----------
+{
+const D = window.PR_DATA, P = D.profiles;
+const ORDER = ["pharma", "vaccines", "meddev", "antibio", "sulfa"];
+const COLV = { pharma: "--blue", vaccines: "--red", meddev: "--teal", antibio: "--plum", sulfa: "--ochre" };
+const NAME = {
+  en: { pharma: "Medicines + hormones", vaccines: "Serums and vaccines", meddev: "Medical devices", antibio: "Antibiotics", sulfa: "Sulfonamides" },
+  es: { pharma: "Medicamentos + hormonas", vaccines: "Sueros y vacunas", meddev: "Equipos médicos", antibio: "Antibióticos", sulfa: "Sulfonamidas" }
+};
+const HS = { pharma: "3004 + 2937", vaccines: "3002", meddev: "9018 + 9021", antibio: "2941", sulfa: "2935" };
+const CTRY = { "Germany": "Alemania", "Switzerland": "Suiza", "United States": "Estados Unidos", "Ireland": "Irlanda", "Italy": "Italia", "Belgium": "Bélgica", "France": "Francia", "Slovenia": "Eslovenia", "Malta": "Malta", "Austria": "Austria", "Netherlands": "Países Bajos", "Mexico": "México", "China": "China", "Costa Rica": "Costa Rica", "Dominican Republic": "República Dominicana", "Iceland": "Islandia", "Israel": "Israel", "India": "India", "Spain": "España", "Denmark": "Dinamarca", "Macao": "Macao", "Singapore": "Singapur", "Japan": "Japón" };
+
+const TX = {
+  pharma: {
+    en: { q: "How concentrated is Puerto Rico in pharmaceuticals, and how have its biggest medicines changed since their peak?",
+      ev: "Exports peaked at $35.9B (2010) and were $15.6B in 2024. Puerto Rico was the world's largest exporter in almost every year from 1995 to 2005 and ranked 11th in 2024. The share sent to the U.S. mainland fell from 97% (1995) to 49%.",
+      ck: "In 2013 packaged medicines fell $7.6B while vaccines rose $8.2B, with no HS revision that year: reclassification or a real shift?",
+      re: "A move from chemical pills to biologics, and patent expiries around 2010 to 2012, would fit the decline.",
+      nc: "How much of the value is transfer pricing between related companies, and how many jobs these exports support.",
+      qq: "Was the 2013 swap a reclassification or a real change in production?" },
+    es: { q: "¿Cuán concentrado está Puerto Rico en farmacéuticos y cómo han cambiado sus principales medicamentos desde su pico?",
+      ev: "Las exportaciones llegaron a $35,900 millones (2010) y fueron $15,600 millones en 2024. Puerto Rico fue el mayor exportador del mundo casi todos los años de 1995 a 2005 y ocupó el puesto 11 en 2024. La parte enviada a Estados Unidos continental bajó de 97% (1995) a 49%.",
+      ck: "En 2013 los medicamentos envasados cayeron $7,600 millones y las vacunas subieron $8,200 millones, sin revisión de códigos HS ese año: ¿reclasificación o cambio real?",
+      re: "Un paso de pastillas químicas a biológicos, y el vencimiento de patentes entre 2010 y 2012, encajarían con la caída.",
+      nc: "Cuánto del valor son precios de transferencia entre empresas relacionadas y cuántos empleos sostienen estas exportaciones.",
+      qq: "¿Fue el intercambio de 2013 una reclasificación o un cambio real en la producción?" } },
+  vaccines: {
+    en: { q: "How did vaccines and other biologics become Puerto Rico's largest export?",
+      ev: "From $0.08B (1995) to a peak of $30.2B (2016); $27.2B in 2024. Puerto Rico was the world's largest exporter in 2015 to 2017, with up to 21% of world exports, and 5th in 2024. Complexity rose from the 85th to the 95th percentile.",
+      ck: "Swings of +$3.6B (2009), −$3.7B (2011) and +$4.8B (2012) are large for one product. 41% of foreign sales in 2024 went to the Netherlands, likely to sister plants.",
+      re: "H1N1 demand in 2009 and the industry's shift to biologics fit the timing.",
+      nc: "Which part of the value is production on the island and which is transfer pricing.",
+      qq: "Which value should the public see for a product priced inside one company?" },
+    es: { q: "¿Cómo se convirtieron las vacunas y otros biológicos en la mayor exportación de Puerto Rico?",
+      ev: "De $80 millones (1995) a un pico de $30,200 millones (2016); $27,200 millones en 2024. Puerto Rico fue el mayor exportador del mundo de 2015 a 2017, con hasta 21% de las exportaciones mundiales, y el quinto en 2024. La complejidad subió del percentil 85 al 95.",
+      ck: "Saltos de +$3,600 millones (2009), −$3,700 millones (2011) y +$4,800 millones (2012) son grandes para un solo producto. El 41% de las ventas al extranjero en 2024 fue a los Países Bajos, probablemente a plantas de la misma empresa.",
+      re: "La demanda por H1N1 en 2009 y el cambio de la industria hacia biológicos coinciden en el tiempo.",
+      nc: "Qué parte del valor es producción en la isla y qué parte son precios de transferencia.",
+      qq: "¿Qué valor debe ver el público para un producto cuyo precio se fija dentro de una empresa?" } },
+  meddev: {
+    en: { q: "What opportunities might be related to an established manufacturing strength?",
+      ev: "Peak $7.7B (2018), $6.4B in 2024. RCA 9.6, still a strong specialization, and complexity in the top quarter. World rank fell from 3rd (2005 and 2006) to 10th (2024).",
+      ck: "The 2005 to 2006 spike ($7.2B and $7.5B, then $4.3B in 2008) may be a code or reporting change. Foreign buyers (Belgium 33%, Netherlands 22%, Ireland 15%) are likely company sites.",
+      re: "Costa Rica (RCA 33.5) and the Dominican Republic (14) are now more specialized: regional competition may be taking share.",
+      nc: "Employment: public sources range from about 11,000 to 20,000 jobs, depending on the definition.",
+      qq: "Are neighbours such as lab analysis instruments realistic next steps for local firms and suppliers?" },
+    es: { q: "¿Qué oportunidades podrían estar ligadas a una fortaleza manufacturera establecida?",
+      ev: "Pico de $7,700 millones (2018), $6,400 millones en 2024. VCR 9.6, todavía una especialización fuerte, y complejidad en el cuartil superior. El puesto mundial bajó del 3.º (2005 y 2006) al 10.º (2024).",
+      ck: "El salto de 2005 a 2006 ($7,200 y $7,500 millones, luego $4,300 millones en 2008) puede ser un cambio de código o de reporte. Los compradores extranjeros (Bélgica 33%, Países Bajos 22%, Irlanda 15%) son probablemente sedes de las mismas empresas.",
+      re: "Costa Rica (VCR 33.5) y República Dominicana (14) ahora están más especializados: la competencia regional podría estar ganando terreno.",
+      nc: "Empleo: las fuentes públicas van de cerca de 11,000 a 20,000 empleos, según la definición.",
+      qq: "¿Son vecinos como los instrumentos de análisis de laboratorio pasos realistas para empresas y suplidores locales?" } },
+  antibio: {
+    en: { q: "What happens when an export specialization disappears?",
+      ev: "Peak $6.1B (2001), $0.22B in 2024. Puerto Rico was the world's largest exporter from 1998 to 2004, with up to 45% of world exports; in 2024 China holds 41%. Foreign buyers fell from 42 countries (1995) to 8 (2024).",
+      ck: "Most of the collapse is in shipments to the U.S. mainland ($4.0B in 2003 to $0.16B in 2005). Destination countries are not shown because only a few buyers remain.",
+      re: "The end of Section 936, patent expiries and lower-cost production in Asia all fit the timing.",
+      nc: "What happened to the plants and their workers.",
+      qq: "Which of the three explanations mattered most, and is the 2021 to 2024 recovery new production?" },
+    es: { q: "¿Qué pasa cuando desaparece una especialización exportadora?",
+      ev: "Pico de $6,100 millones (2001), $220 millones en 2024. Puerto Rico fue el mayor exportador del mundo de 1998 a 2004, con hasta 45% de las exportaciones mundiales; en 2024 China tiene el 41%. Los compradores extranjeros bajaron de 42 países (1995) a 8 (2024).",
+      ck: "La mayor parte del desplome está en los envíos a Estados Unidos continental ($4,000 millones en 2003 a $160 millones en 2005). No mostramos los países de destino porque quedan muy pocos compradores.",
+      re: "El fin de la Sección 936, el vencimiento de patentes y la producción más barata en Asia coinciden en el tiempo.",
+      nc: "Qué pasó con las plantas y sus trabajadores.",
+      qq: "¿Cuál de las tres explicaciones pesó más, y es la recuperación de 2021 a 2024 producción nueva?" } },
+  sulfa: {
+    en: { q: "What can one specialized chemical reveal about Puerto Rico's pharmaceutical industry?",
+      ev: "Peak $662M (2013), $97M in 2024; complexity in the top 2% of products. Puerto Rico was the world's second-largest exporter in 2002; Ireland and Switzerland now hold 64% of world exports.",
+      ck: "Values swing ninefold within two years ($586M in 2019, $65M in 2021), typical of one plant and one buyer.",
+      re: "Trade within one company, with values possibly set by transfer pricing.",
+      nc: "Whether the product can be shown at all without revealing one company's data.",
+      qq: "May we publish values for a product that likely reflects a single company?" },
+    es: { q: "¿Qué puede revelar un químico especializado sobre la industria farmacéutica de Puerto Rico?",
+      ev: "Pico de $662 millones (2013), $97 millones en 2024; complejidad en el 2% superior de productos. Puerto Rico fue el segundo exportador del mundo en 2002; Irlanda y Suiza tienen hoy el 64% de las exportaciones mundiales.",
+      ck: "Los valores cambian nueve veces en dos años ($586 millones en 2019, $65 millones en 2021), típico de una planta y un comprador.",
+      re: "Comercio dentro de una misma empresa, con valores posiblemente fijados por precios de transferencia.",
+      nc: "Si el producto se puede mostrar sin revelar los datos de una sola empresa.",
+      qq: "¿Podemos publicar valores de un producto que probablemente refleja una sola empresa?" } }
+};
+
+const UI = {
+  en: { s: ["Step 1", "Step 2", "Step 3", "Step 4", "Step 5", "Step 6"],
+    h: ["Export pattern", "Complexity (PCI)", "Specialization (RCA)", "Global comparison", "Product neighbours", "Interpretation"],
+    learn: ["Scale, growth, geographic reach, volatility and turning points.", "PCI describes a product's complexity in world trade, not Puerto Rico's ability to produce it.", "Growth in export dollars and growth in specialization are not the same thing.", "A local trend can look different once placed in a global context.", "Relatedness points to possibilities worth investigating, not to an industry that would work locally.", "Tell apart an observed pattern, a possible opportunity and evidence that an industry could compete."],
+    tPeak: "Peak", t24: "2024", t25: "2025", tR: "Specialization (RCA), peak year to 2024", tP: "Complexity percentile, peak year to 2024",
+    us: "U.S. mainland", fo: "Foreign", vs: "% below peak", val: "Value, % of its peak", rca: "RCA, % of its peak", rank: "World rank",
+    ctry: "Country", exp: "Exports", share: "Share", nb: "Neighbour", prox: "Proximity", prr: "PR RCA", prx: "PR exports",
+    pr: "Puerto Rico", spec: "Most specialized (exporters of $10M or more)", top: "Largest exporters, 2024", none: "none",
+    hidden: "Destination countries are not shown: only a few buyers remain, so country detail could reveal one company's shipments.",
+    dest: "Largest foreign buyers, 2024", ev: "Evidence", ck: "Check", re: "Reach", nc: "Not checked", ask: "Question for the partners: ",
+    nbNote: "Proximity computed from one year (2022) of Atlas data; some links are noise. Neighbour names in English." },
+  es: { s: ["Paso 1", "Paso 2", "Paso 3", "Paso 4", "Paso 5", "Paso 6"],
+    h: ["Patrón de exportación", "Complejidad (PCI)", "Especialización (VCR)", "Comparación global", "Productos vecinos", "Interpretación"],
+    learn: ["Escala, crecimiento, alcance geográfico, volatilidad y puntos de giro.", "El PCI describe la complejidad del producto en el comercio mundial, no la capacidad de Puerto Rico para producirlo.", "Crecer en dólares exportados y crecer en especialización no son lo mismo.", "Una tendencia local puede verse distinta en el contexto global.", "La cercanía señala posibilidades para investigar, no una industria que funcionaría aquí.", "Distinguir un patrón observado, una posible oportunidad y evidencia de que una industria podría competir."],
+    tPeak: "Pico", t24: "2024", t25: "2025", tR: "Especialización (VCR), año pico a 2024", tP: "Percentil de complejidad, año pico a 2024",
+    us: "EE. UU. continental", fo: "Extranjero", vs: "% bajo el pico", val: "Valor, % de su pico", rca: "VCR, % de su pico", rank: "Puesto mundial",
+    ctry: "País", exp: "Exportaciones", share: "Parte", nb: "Vecino", prox: "Cercanía", prr: "VCR PR", prx: "Export. PR",
+    pr: "Puerto Rico", spec: "Más especializados (exportadores de $10 M o más)", top: "Mayores exportadores, 2024", none: "nada",
+    hidden: "No mostramos los países de destino: quedan muy pocos compradores y el detalle por país podría revelar los envíos de una sola empresa.",
+    dest: "Mayores compradores extranjeros, 2024", ev: "Evidencia", ck: "Verificar", re: "Hipótesis", nc: "Sin verificar", ask: "Pregunta para los socios: ",
+    nbNote: "Cercanía calculada con un año (2022) de datos del Atlas; algunos vínculos son ruido. Nombres de vecinos en inglés." }
+};
+
+const L = () => document.documentElement.lang === "es" ? "es" : "en";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ct = c => L() === "es" ? (CTRY[c] || c) : c;
+function money(mUSD) {
+  if (mUSD == null) return "–";
+  if (L() === "es") return mUSD >= 1000 ? "$" + Math.round(mUSD).toLocaleString("en-US") + " M" : "$" + (mUSD >= 10 ? Math.round(mUSD) : mUSD.toFixed(1)) + " M";
+  return mUSD >= 1000 ? "$" + (mUSD / 1000).toFixed(1) + "B" : "$" + (mUSD >= 10 ? Math.round(mUSD) : mUSD.toFixed(1)) + "M";
+}
+const ord = n => L() === "es" ? n + ".º" : n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th");
+
+let cur = "pharma";
+const tabs = document.getElementById("ptabs"), body = document.getElementById("pbody");
+
+function drawTabs() {
+  tabs.innerHTML = ORDER.map(id => `<button role="tab" id="pt-${id}" data-p="${id}" aria-selected="${id === cur}"><i style="background:var(${COLV[id]})"></i>${NAME[L()][id]}</button>`).join("");
+}
+tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cur = b.dataset.p; drawTabs(); drawBody(); });
+tabs.addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const i = ORDER.indexOf(cur), n = (i + (e.key === "ArrowRight" ? 1 : ORDER.length - 1)) % ORDER.length;
+  cur = ORDER[n]; drawTabs(); drawBody(); document.getElementById("pt-" + cur).focus();
+});
+
+function series(id) { return D.products.find(p => p.id === id); }
+
+function drawBody() {
+  const l = L(), u = UI[l], p = P[cur], s = series(cur), t = TX[cur][l];
+  const v = s.value_bn.slice(0, 30).map(x => x * 1000);
+  const usArr = s.us_share_pct.slice(0, 30);
+  const peakI = p.peak.y - 1995;
+  const rcaAtPeak = s.rca[peakI], rcaMax = Math.max(...s.rca.filter(x => x != null)), rcaMaxY = 1995 + s.rca.indexOf(rcaMax);
+  const pctMin = Math.min(...s.pci_pct.slice(0, 30)), pctMinY = 1995 + s.pci_pct.indexOf(pctMin);
+  const best = p.ranks.reduce((a, r, i) => r[0] < a.r || (r[0] === a.r && r[1] > a.s) ? { r: r[0], s: r[1], y: 1995 + i } : a, { r: 999, s: 0, y: 0 });
+  const r95 = p.ranks[0], r24 = p.ranks[29];
+  const drop = Math.round((1 - p.last.t / p.peak.t) * 100);
+
+  let topRows = p.top.map(r => ({ c: r[0], v: r[1], sh: r[2], rca: r[3] }));
+  topRows.push({ c: u.pr, v: p.pr2024[0], sh: p.pr2024[1], rca: p.last.rt, pr: true });
+  topRows.sort((a, b) => b.v - a.v);
+  const specRank = p.spec.filter(r => r[1] > p.last.rt).length + 1;
+
+  const T1 = l === "es"
+    ? `Pico de <b>${money(p.peak.t)}</b> en ${p.peak.y}; ${money(p.last.t)} en 2024 (${drop}% bajo el pico) y ${money(p.v2025)} en 2025. Parte enviada a EE. UU. continental: ${Math.round(usArr[0])}% en 1995, ${Math.round(usArr[29])}% en 2024. Países compradores en el extranjero: ${p.nc["1995"]} en 1995, ${p.nc["2024"]} en 2024.`
+    : `Peak of <b>${money(p.peak.t)}</b> in ${p.peak.y}; ${money(p.last.t)} in 2024 (${drop}% below peak) and ${money(p.v2025)} in 2025. Share sent to the U.S. mainland: ${Math.round(usArr[0])}% in 1995, ${Math.round(usArr[29])}% in 2024. Foreign buyer countries: ${p.nc["1995"]} in 1995, ${p.nc["2024"]} in 2024.`;
+  const T2 = l === "es"
+    ? `PCI de ${p.peak.pci.toFixed(2)} en el año pico (percentil ${Math.round(p.peak.pct)}) y ${p.last.pci.toFixed(2)} en 2024 (percentil ${Math.round(p.last.pct)}). Punto más bajo: percentil ${Math.round(pctMin)} en ${pctMinY}.`
+    : `PCI of ${p.peak.pci.toFixed(2)} in the peak year (${ord(Math.round(p.peak.pct))} percentile) and ${p.last.pci.toFixed(2)} in 2024 (${ord(Math.round(p.last.pct))} percentile). Lowest point: ${ord(Math.round(pctMin))} percentile in ${pctMinY}.`;
+  const T3 = l === "es"
+    ? `En el año pico de valor (${p.peak.y}) la VCR era <b>${rcaAtPeak.toFixed(1)}</b>; en 2024, <b>${p.last.rt.toFixed(1)}</b>. Su máximo propio: ${rcaMax.toFixed(1)} en ${rcaMaxY}. ${p.last.rt >= 4 ? "Sigue siendo una especialización fuerte (más de 4)." : p.last.rt >= 1 ? "Sigue especializado, pero por debajo de 4." : "Ya no está especializado."}`
+    : `In the value peak year (${p.peak.y}) RCA was <b>${rcaAtPeak.toFixed(1)}</b>; in 2024, <b>${p.last.rt.toFixed(1)}</b>. Its own high: ${rcaMax.toFixed(1)} in ${rcaMaxY}. ${p.last.rt >= 4 ? "Still a strong specialization (above 4)." : p.last.rt >= 1 ? "Still specialized, but below 4." : "No longer specialized."}`;
+  const T4 = l === "es"
+    ? `Puesto mundial ${ord(r95[0])} en 1995, el mejor ${ord(best.r)} en ${best.y} (${best.s.toFixed(1)}% de las exportaciones mundiales), ${ord(r24[0])} en 2024 (${r24[1].toFixed(1)}%). Con VCR ${p.last.rt.toFixed(1)}, Puerto Rico sería el ${ord(specRank)} más especializado.`
+    : `World rank ${ord(r95[0])} in 1995, best ${ord(best.r)} in ${best.y} (${best.s.toFixed(1)}% of world exports), ${ord(r24[0])} in 2024 (${r24[1].toFixed(1)}%). With RCA ${p.last.rt.toFixed(1)}, Puerto Rico would be the ${ord(specRank)} most specialized.`;
+  const T5 = l === "es"
+    ? `Cercanía a las especializaciones actuales de Puerto Rico: ${p.density}%, más que el ${p.dpct}% de todos los productos (mediana ${D.profiles_median || 4}%). ${p.nrca} de los 10 vecinos más cercanos ya tienen VCR de 1 o más (marcados ●).`
+    : `Relatedness to Puerto Rico's current specializations: ${p.density}%, higher than ${p.dpct}% of all products (median 4%). ${p.nrca} of the 10 nearest neighbours already have RCA of 1 or more (marked ●).`;
+
+  const dest = p.destLast
+    ? `<p class="sn" style="margin-top:10px">${u.dest}</p><table class="ptab"><tbody>${p.destLast.map(r => `<tr><td>${esc(ct(r[0]))}</td><td class="n">${money(r[1])}</td><td class="n">${r[2]}%</td></tr>`).join("")}</tbody></table>`
+    : `<p class="sn" style="margin-top:10px">${u.hidden}</p>`;
+
+  body.innerHTML = `
+  <div class="phead"><h3>${NAME[l][cur]} <span class="sn">HS ${HS[cur]}</span></h3><p>${esc(t.q)}</p></div>
+  <div class="tiles">
+    <div class="tile"><b>${money(p.peak.t)}</b><span>${u.tPeak} (${p.peak.y})</span></div>
+    <div class="tile"><b>${money(p.last.t)}</b><span>2024 · ${money(p.v2025)} 2025</span></div>
+    <div class="tile"><b>${p.peak.rt.toFixed(1)} → ${p.last.rt.toFixed(1)}</b><span>${u.tR}</span></div>
+    <div class="tile"><b>${Math.round(p.peak.pct)} → ${Math.round(p.last.pct)}</b><span>${u.tP}</span></div>
+  </div>
+  <div class="pgrid">
+    <article class="pcard"><span class="sn">${u.s[0]}</span><h4>${u.h[0]}</h4><p>${T1}</p>
+      <div class="mfig"><svg data-c="1" aria-hidden="true"></svg></div>
+      <div class="key"><span><i style="background:var(${COLV[cur]})"></i>${u.us}</span><span><i style="background:color-mix(in srgb,var(${COLV[cur]}) 35%,transparent)"></i>${u.fo}</span></div>
+      ${dest}<p class="learn">${u.learn[0]}</p></article>
+    <article class="pcard"><span class="sn">${u.s[1]}</span><h4>${u.h[1]}</h4><p>${T2}</p>
+      <div class="mfig"><svg data-c="2" aria-hidden="true"></svg></div><p class="learn">${u.learn[1]}</p></article>
+    <article class="pcard"><span class="sn">${u.s[2]}</span><h4>${u.h[2]}</h4><p>${T3}</p>
+      <div class="mfig"><svg data-c="3" aria-hidden="true"></svg></div>
+      <div class="key"><span><i style="background:var(${COLV[cur]})"></i>${u.val}</span><span><i style="background:var(--ink)"></i>${u.rca}</span></div>
+      <p class="learn">${u.learn[2]}</p></article>
+    <article class="pcard"><span class="sn">${u.s[3]}</span><h4>${u.h[3]}</h4><p>${T4}</p>
+      <div class="mfig"><svg data-c="4" aria-hidden="true"></svg></div>
+      <p class="sn" style="margin-top:10px">${u.top}</p>
+      <div style="overflow-x:auto"><table class="ptab"><thead><tr><th>${u.ctry}</th><th class="n">${u.exp}</th><th class="n">${u.share}</th><th class="n">RCA</th></tr></thead><tbody>
+      ${topRows.map(r => `<tr${r.pr ? ' class="pr"' : ""}><td>${esc(r.pr ? r.c : ct(r.c))}</td><td class="n">${money(r.v)}</td><td class="n">${r.sh.toFixed(1)}%</td><td class="n">${r.rca.toFixed(1)}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="sn" style="margin-top:10px">${u.spec}: ${p.spec.map(r => esc(ct(r[0])) + " " + r[1]).join(" · ")}</p>
+      <p class="learn">${u.learn[3]}</p></article>
+    <article class="pcard"><span class="sn">${u.s[4]}</span><h4>${u.h[4]}</h4><p>${T5}</p>
+      <div style="overflow-x:auto"><table class="ptab"><thead><tr><th>${u.nb}</th><th class="n">${u.prox}</th><th class="n">${u.prr}</th><th class="n">${u.prx}</th></tr></thead><tbody>
+      ${p.nb.map(r => `<tr${r[3] != null && r[3] >= 1 ? ' class="yes"' : ""}><td>${esc(r[1])} <span class="sn">${r[0]}</span></td><td class="n">${r[2].toFixed(2)}</td><td class="n">${r[3] == null ? u.none : r[3].toFixed(2)}</td><td class="n">${r[4] == null ? u.none : money(r[4])}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="sn" style="margin-top:8px">${u.nbNote}</p>
+      <p class="learn">${u.learn[4]}</p></article>
+    <article class="pcard"><span class="sn">${u.s[5]}</span><h4>${u.h[5]}</h4>
+      <div class="tiers">
+        <div><span class="tag t-ev">${u.ev}</span> ${esc(t.ev)}</div>
+        <div><span class="tag t-ck">${u.ck}</span> ${esc(t.ck)}</div>
+        <div><span class="tag t-re">${u.re}</span> ${esc(t.re)}</div>
+        <div><span class="tag t-nc">${u.nc}</span> ${esc(t.nc)}</div>
+      </div>
+      <p class="q">${u.ask}${esc(t.qq)}</p>
+      <p class="learn">${u.learn[5]}</p></article>
+  </div>`;
+  drawCharts();
+}
+
+// small charts
+function mini(svg, cfg) {
+  const W = svg.clientWidth, H = svg.clientHeight; if (W < 20) return;
+  const m = { l: 50, r: 12, t: 14, b: 22 }, iw = W - m.l - m.r, ih = H - m.t - m.b, n = 30;
+  const x = i => m.l + i / (n - 1) * iw;
+  const tr = cfg.log ? v => Math.log(Math.max(v, cfg.lo)) : v => v;
+  const lo = tr(cfg.lo), hi = tr(cfg.hi);
+  let y = v => m.t + ih - (tr(v) - lo) / (hi - lo) * ih;
+  if (cfg.inv) y = v => m.t + (tr(v) - lo) / (hi - lo) * ih;
+  let h = "";
+  cfg.ticks.forEach(([v, lb]) => { const yy = y(v); h += `<line x1="${m.l}" x2="${m.l + iw}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/><text x="${m.l - 6}" y="${yy + 4}" text-anchor="end">${lb}</text>`; });
+  [1995, 2005, 2015, 2024].forEach(yr => h += `<text x="${x(yr - 1995)}" y="${H - 5}" text-anchor="${yr === 2024 ? "end" : yr === 1995 ? "start" : "middle"}">${yr}</text>`);
+  (cfg.areas || []).forEach(a => {
+    let d = "M" + x(0) + "," + y(a.base[0]);
+    a.top.forEach((v, i) => d += "L" + x(i).toFixed(1) + "," + y(v).toFixed(1));
+    for (let i = n - 1; i >= 0; i--) d += "L" + x(i).toFixed(1) + "," + y(a.base[i]).toFixed(1);
+    h += `<path d="${d}Z" fill="${a.fill}"/>`;
+  });
+  (cfg.lines || []).forEach(ln => {
+    let d = "", pen = false;
+    ln.v.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1); pen = true; });
+    h += `<path d="${d}" fill="none" stroke="${ln.c}" stroke-width="${ln.w || 2.5}" ${ln.dash ? 'stroke-dasharray="5 4"' : ""} stroke-linejoin="round" stroke-linecap="round"/>`;
+  });
+  (cfg.marks || []).forEach(mk => {
+    const px = x(mk.i), py = y(mk.v), ty = py - 10 < m.t + 8 ? py + 18 : py - 10;
+    const anc = px > W - 70 ? "end" : px < m.l + 40 ? "start" : "middle";
+    h += `<circle cx="${px}" cy="${py}" r="4.5" fill="${mk.c}" stroke="var(--card)" stroke-width="2"/><text x="${px}" y="${ty}" text-anchor="${anc}" style="fill:var(--ink);font-weight:600">${mk.t}</text>`;
+  });
+  svg.innerHTML = h;
+}
+function drawCharts() {
+  const l = L(), p = P[cur], s = series(cur), c = `var(${COLV[cur]})`;
+  const v = s.value_bn.slice(0, 30).map(x => x * 1000), us = s.us_share_pct.slice(0, 30);
+  const usV = v.map((x, i) => x * us[i] / 100);
+  const vmax = Math.max(...v);
+  const unit = vmax >= 2000 ? 1000 : 1;
+  const step = niceStep(vmax / unit);
+  const tk = []; for (let t = 0; t <= vmax / unit + 1e-9; t += step) tk.push([t * unit, l === "es" ? (unit === 1000 ? "$" + (t * 1000).toLocaleString("en-US") + "M" : "$" + t + "M") : (unit === 1000 ? "$" + t + "B" : "$" + t + "M")]);
+  const pk = p.peak.y - 1995;
+  const svgs = body.querySelectorAll("svg[data-c]");
+  svgs.forEach(svg => {
+    const k = svg.dataset.c;
+    if (k === "1") mini(svg, { lo: 0, hi: Math.max(vmax, tk[tk.length - 1][0]) * 1.05, ticks: tk,
+      areas: [{ top: usV, base: v.map(() => 0), fill: c }, { top: v, base: usV, fill: `color-mix(in srgb,${c} 35%,transparent)` }],
+      marks: [{ i: pk, v: v[pk], c, t: money(p.peak.t) }, { i: 29, v: v[29], c, t: money(v[29]) }] });
+    if (k === "2") mini(svg, { lo: 40, hi: 100, ticks: [[40, "40"], [60, "60"], [80, "80"], [100, "100"]],
+      lines: [{ v: s.pci_pct.slice(0, 30).map(x => Math.max(x, 40)), c }],
+      marks: [{ i: pk, v: Math.max(p.peak.pct, 40), c, t: Math.round(p.peak.pct) }, { i: 29, v: Math.max(p.last.pct, 40), c, t: Math.round(p.last.pct) }] });
+    if (k === "3") {
+      const rr = s.rca.slice(0, 30), rmax = Math.max(...rr);
+      mini(svg, { lo: 0, hi: 105, ticks: [[0, "0%"], [50, "50%"], [100, "100%"]],
+        lines: [{ v: v.map(x => x / vmax * 100), c }, { v: rr.map(x => x / rmax * 100), c: "var(--ink)", dash: true, w: 2 }] });
+    }
+    if (k === "4") {
+      const rk = p.ranks.map(r => r[0]), mx = Math.max(...rk);
+      const tks = [1, 3, 10, 30, 100].filter(t => t <= Math.max(mx, 3) * 1.2).map(t => [t, "#" + t]);
+      let bi = 0; p.ranks.forEach((r, i) => { const q = p.ranks[bi]; if (r[0] < q[0] || (r[0] === q[0] && r[1] > q[1])) bi = i; });
+      mini(svg, { lo: 1, hi: Math.max(mx, 3) * 1.2, log: true, inv: true, ticks: tks,
+        lines: [{ v: rk, c }],
+        marks: [{ i: bi, v: rk[bi], c, t: "#" + rk[bi] + " (" + (1995 + bi) + ")" }, { i: 29, v: rk[29], c, t: "#" + rk[29] }] });
+    }
+  });
+}
+function niceStep(mx) { const raw = mx / 4, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; }
+
+const pro = new ResizeObserver(() => drawCharts()); pro.observe(body);
+document.addEventListener("prlang", () => { drawTabs(); drawBody(); });
+drawTabs(); drawBody();
 }
 </script>
 </body>
